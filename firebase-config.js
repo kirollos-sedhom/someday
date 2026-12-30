@@ -4,7 +4,7 @@
 window.SOMEDAY_FIREBASE = {
   apiKey: "AIzaSyDJE3mZlus6RrNuClbjAirzJiESaujk6CM",
   // Next line: The web client ID from Google Cloud. It ends in .apps.googleusercontent.com and is not a secret.
-  googleClientId: "",
+  googleClientId: "809951977325-ijgambknpct7kce72t6kth8pvm2r092r.apps.googleusercontent.com",
   authDomain: "someday-2f512.firebaseapp.com",
   projectId: "someday-2f512",
   storageBucket: "someday-2f512.firebasestorage.app",
