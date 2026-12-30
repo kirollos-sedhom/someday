@@ -3,6 +3,8 @@
 // Never put a service account key in this repository.
 window.SOMEDAY_FIREBASE = {
   apiKey: "AIzaSyDJE3mZlus6RrNuClbjAirzJiESaujk6CM",
+  // Next line: The web client ID from Google Cloud. It ends in .apps.googleusercontent.com and is not a secret.
+  googleClientId: "",
   authDomain: "someday-2f512.firebaseapp.com",
   projectId: "someday-2f512",
   storageBucket: "someday-2f512.firebasestorage.app",

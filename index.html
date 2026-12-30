@@ -6,7 +6,7 @@
 <title>Someday boutique</title>
 <meta name="description" content="A bucket list that feels like browsing a beautiful boutique.">
 <meta name="theme-color" content="#e5202b">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="reach-192.png"><link rel="apple-touch-icon" href="reach-180.png">
 <style>
 @font-face{font-family:'Tenor Sans';font-weight:400;font-display:swap;src:url(fonts/tenor-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Tenor Sans';font-weight:400;font-display:swap;src:url(fonts/tenor-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -294,16 +294,26 @@ function onUser(u){who=u?{uid:u.uid,email:u.email||'your account'}:null;
     try{localStorage.setItem(stash(S.uid),JSON.stringify(S))}catch{}let mine={};try{mine=JSON.parse(localStorage.getItem(stash(who.uid))||'{}')}catch{}
     S={items:{},opened:[],dirty:[],me:null,mod:{},...mine,uid:who.uid};keep();refresh();paintMe()}
   if(who){S.uid=who.uid;keep();note='Syncing…';syncNow()}account()}
-async function signIn(){if(!cloud)return;try{await cloud.signIn();if(W.open&&W.dataset.first){for(let i=0;i<40&&(syncing||note==='Syncing…');i++)await new Promise(r=>setTimeout(r,200));if(W.open&&S.me)W.close()}toast('Signed in. Your list is safe.')}
+/* Full-page sign-in: go to Google, come back with a token in the address. No pop-up, so it also works in the installed app. */
+const HERE=location.origin+location.pathname.replace(/index\.html$/,''),FLOW='someday.signin',hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+let back=null;
+if(/[#&](id_token|error)=/.test(location.hash)){const q=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname+'#my-list');let f=null;try{f=JSON.parse(localStorage.getItem(FLOW));localStorage.removeItem(FLOW)}catch{}
+  if(f&&f.state===q.get('state')&&Date.now()-f.at<9e5)back={token:q.get('id_token'),nonce:f.nonce,error:q.get('error')};else back={error:'expired'}}
+async function goToGoogle(){const rand=()=>hex(crypto.getRandomValues(new Uint8Array(24))),nonce=rand(),state=rand();localStorage.setItem(FLOW,JSON.stringify({nonce,state,at:Date.now()}));
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:window.SOMEDAY_FIREBASE.googleClientId.trim(),redirect_uri:HERE,response_type:'id_token',scope:'openid email profile',nonce:hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce))),state,prompt:'select_account'}))}
+async function comeBack(){const b=back;back=null;if(!b)return;if(b.error){if(b.error!=='access_denied')toast('Sign-in took too long or was interrupted. Try again.');return}
+  toast('Signing you in…');await signedIn(()=>cloud.withToken(b.token,b.nonce))}
+const signIn=()=>{if(!cloud)return;if(window.SOMEDAY_FIREBASE.googleClientId?.trim())goToGoogle().catch(e=>{console.warn(e);toast('Sign-in didn\'t work. Try again.')});else signedIn(()=>cloud.signIn())};
+async function signedIn(run){try{await run();if(W.open&&W.dataset.first){for(let i=0;i<40&&(syncing||note==='Syncing…');i++)await new Promise(r=>setTimeout(r,200));if(W.open&&S.me)W.close()}toast('Signed in. Your list is safe.')}
   catch(e){const c=e?.code||'';if(/popup-closed|cancelled-popup|user-cancelled/.test(c))return;console.warn('Sign-in',e);
-    toast(/popup-blocked/.test(c)?'Your browser blocked the Google window. Allow pop-ups, then try again.':/unauthorized-domain/.test(c)?"This address isn't on Firebase's list of authorised domains yet.":/operation-not-allowed|configuration-not-found/.test(c)?"Google sign-in isn't turned on in Firebase yet.":/network/.test(c)?'No connection. Try again when you\'re online.':/api-key/.test(c)?"The Firebase key isn't right. Check firebase-config.js.":'Sign-in didn\'t work. Try again.')}}
+    toast(/popup-blocked/.test(c)?"The Google window can't open here. Open the site in your normal browser and sign in there.":/unauthorized-domain/.test(c)?"This address isn't on Firebase's list of authorised domains yet.":/operation-not-allowed|configuration-not-found/.test(c)?"Google sign-in isn't turned on in Firebase yet.":/invalid-credential|nonce/.test(c)?"Google's answer wasn't accepted. Check that the client ID in firebase-config.js belongs to this project.":/network/.test(c)?'No connection. Try again when you\'re online.':/api-key/.test(c)?"The Firebase key isn't right. Check firebase-config.js.":'Sign-in didn\'t work. Try again.')}}
 async function signOut(){clearTimeout(syncT);await syncNow();try{await cloud.leave();toast('Signed out. Your list stays on this device.')}catch(e){console.warn(e)}}
 function account(){const el=$('#acct');$('#signin1').hidden=!cloud||!!who;if(!el)return;el.textContent='';
   const b=(t,id)=>{const x=document.createElement('button');x.id=id;x.textContent=t;return x},p=(...a)=>{const x=document.createElement('p');x.append(...a);el.append(x)};
   if(who){p(`Signed in as ${who.email}. ${note}`);p(b('Sync now','sync'),b('Sign out','leave'))}
   else if(cloud){p("Your list is saved only in this browser. Sign in and it'll be there on any phone.");const g=b('Sign in with Google','signin2');g.className='btn';el.append(g)}
   else p('Your list is saved only in this browser.')}
-if(window.SOMEDAY_FIREBASE?.apiKey){const t=document.createElement('script');t.src='cloud.js';t.onload=()=>{try{SomedayCloud.start(window.SOMEDAY_FIREBASE,onUser);cloud=SomedayCloud;account()}catch(e){console.warn('Accounts unavailable',e)}};document.head.append(t)}
+if(window.SOMEDAY_FIREBASE?.apiKey){const t=document.createElement('script');t.src='cloud.js';t.onload=()=>{try{SomedayCloud.start(window.SOMEDAY_FIREBASE,onUser);cloud=SomedayCloud;account();comeBack()}catch(e){console.warn('Accounts unavailable',e)}};document.head.append(t)}
 addEventListener('online',()=>syncNow());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(S.dirty.length||syncT){clearTimeout(syncT);syncT=0;syncNow()}});
 
 const own=id=>{const c=S.items[id]?.c;return c&&{...(c.blurb?{place:c.place,when:c.when,blurb:c.blurb,step:c.step,why:c.why}:{}),id,room:'own',title:c.title,price:c.price,art:ART.keys.includes(c.art)?c.art:'twosuns',custom:1}};
