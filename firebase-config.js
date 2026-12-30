@@ -2,7 +2,7 @@
 // This key is not a secret: it only says which project to talk to. firestore.rules protects the data.
 // Never put a service account key in this repository.
 window.SOMEDAY_FIREBASE = {
-  apiKey: "",
+  apiKey: "AIzaSyDJE3mZlus6RrNuClbjAirzJiESaujk6CM",
   authDomain: "someday-2f512.firebaseapp.com",
   projectId: "someday-2f512",
   storageBucket: "someday-2f512.firebasestorage.app",
