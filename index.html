@@ -137,7 +137,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:8px;pa
 .stamp{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px;border-radius:50%;border:3px solid #fff;outline:1.5px solid #fff;outline-offset:-9px;background:#e5202bd9;color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(-14deg);pointer-events:none;font:23px/1 'Tenor Sans',sans-serif}.stamp small{font:500 13px/1.2 'Instrument Sans',sans-serif;margin-top:5px;display:block}
 .stamp.new{animation:slam .5s cubic-bezier(.3,1.4,.5,1)}@keyframes slam{0%{transform:rotate(12deg) scale(3);opacity:0}55%{transform:rotate(-17deg) scale(.9);opacity:1}}
 .empty{display:grid;justify-items:center;text-align:center;gap:16px;padding:44px 0}.empty svg{width:min(270px,70vw)}.empty h3{font-size:30px}.empty p{max-width:26em}
-.safe{max-width:420px;margin:26px auto 0;text-align:center}.safe button{min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.safe{max-width:420px;margin:26px auto 0;text-align:center}.safe .btn{margin:14px 0 8px;text-decoration:none!important;padding:0 24px!important}
+.safe button{min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .slip{max-width:420px;margin:70px auto 0;background:#fff;color:#1c1440;padding:34px 26px 44px;--z:14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(var(--z)*2) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(var(--z)*2) 100%}
 .slip h3{font-size:30px;text-align:center}.slip>p{text-align:center;margin-top:4px}
 .slip dl{margin:22px 0;border-block:1.5px dashed #1c144066;padding-block:8px}.slip dl div{padding:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.slip dt{font-weight:600}.slip dd{margin:0;text-align:right}
@@ -195,8 +196,8 @@ canvas.dust{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-eve
 <form id="me" novalidate autocomplete="off"><div><h2 id="seth">Whose shop is this?</h2><p>We'll paint your name on the awning.</p></div>
 <label for="sname">Your name<input type="text" id="sname" maxlength="18" autocomplete="given-name"></label>
 <fieldset><legend>Your birthday</legend><div class="bd"><input type="text" inputmode="numeric" id="sday" maxlength="2" placeholder="Day" aria-label="Day"><select id="smonth" aria-label="Month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><input type="text" inputmode="numeric" id="syear" maxlength="4" placeholder="Year" aria-label="Year"></div></fieldset>
-<p>Used only to work out your age. It stays in this browser, with your list.</p>
-<p class="err" id="serr" role="alert" hidden></p><div class="foot"><button class="btn">Open the shop</button><button type="button" class="btn line" id="notnow">Not now</button></div><button type="button" class="have" id="have">I have a backup file</button></form></dialog>
+<p>Used only to work out your age. It stays in this browser unless you sign in, which also saves a copy online.</p>
+<p class="err" id="serr" role="alert" hidden></p><div class="foot"><button class="btn">Open the shop</button><button type="button" class="btn line" id="notnow">Not now</button></div><button type="button" class="have" id="signin1" hidden>I have an account. Sign in with Google</button><button type="button" class="have" id="have">I have a backup file</button></form></dialog>
 <dialog id="sort" aria-labelledby="sorth"></dialog>
 <dialog id="idea" aria-label="Something new from Claude"></dialog>
 <dialog id="desk" aria-labelledby="deskh"><button class="x" aria-label="Close"></button><div class="in"><svg class="big" id="bigbell" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 42a24 24 0 0 1 48 0Z" fill="#f3b32c"/><path d="M8 42a24 24 0 0 1 20-23.700Q18 28 19 42Z" fill="#fff0bd"/><rect x="28" y="8" width="8" height="9" rx="3" fill="#c98a12"/><rect x="3" y="43" width="58" height="8" rx="4" fill="#e5202b"/></svg><h2 id="deskh">What are you after?</h2>
@@ -205,6 +206,7 @@ canvas.dust{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-eve
 <button class="btn" id="ring">Ring the bell</button><div id="pickd" aria-live="polite"></div></div></dialog>
 
 <script src="art.js"></script>
+<script src="firebase-config.js"></script>
 <script>
 {
 const ROOMS=[
@@ -257,28 +259,52 @@ const today=()=>{const d=new Date;return `${d.getFullYear()}-${String(d.getMonth
 const nice=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
 
 /* ---------- saved state: this browser first, then the artifact's private store ---------- */
-const KEY='someday.v1';let S={items:{},opened:[],dirty:[],me:null},col=null,busy=false;
+const KEY='someday.v1';let S={items:{},opened:[],dirty:[],me:null,mod:{},uid:''},col=null,busy=false;
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 const valOf=id=>id==='meta-parcels'?{opened:S.opened}:id==='meta-me'?S.me:S.items[id];
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const touch=id=>{if(!S.dirty.includes(id))S.dirty.push(id);keep();flush()};
-async function flush(){
-  if(!col||busy)return;busy=true;
-  try{while(S.dirty.length){const id=S.dirty[0],v=valOf(id),was=JSON.stringify(v);
-    await(v?col.doc(id).set(JSON.parse(was)):col.doc(id).delete());
-    if(JSON.stringify(valOf(id))===was)S.dirty=S.dirty.filter(x=>x!==id);keep()}}
-  catch(e){console.warn('Not synced yet',e)}busy=false}
-(async()=>{try{
-  if(!window.claude?.use)return;
-  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user){welcome();return}
-  const id=await user.id();if(!id)return;const c=db.collection('data/users/'+id);
-  c.onSnapshot(s=>{if(s.metadata?.fromCache)return;
-    const next={};let opened=S.opened,me=S.me;
-    s.docs.forEach(d=>{const v=d.data();if(d.id==='meta-parcels')opened=[...new Set([...S.opened,...(v.opened||[])])];else if(d.id==='meta-me'){if(!S.dirty.includes('meta-me'))me={name:String(v.name||''),born:String(v.born||''),skip:!!v.skip}}else if(!S.dirty.includes(d.id))next[d.id]={...v}});
-    for(const k of S.dirty)if(S.items[k])next[k]=S.items[k];
-    const same=JSON.stringify(Object.entries(next).sort())===JSON.stringify(Object.entries(S.items).sort())&&opened.length===S.opened.length&&JSON.stringify(me)===JSON.stringify(S.me);
-    S.items=next;S.opened=opened;S.me=me;keep();col=c;flush();if(!same){refresh();paintMe()}welcome()},e=>console.warn('Sync stopped',e));
-}catch(e){console.warn('Saving in this browser only',e)}})();
+/* ---------- accounts: this browser stays the working copy, Firestore holds one private document per person ---------- */
+S.mod=S.mod&&typeof S.mod==='object'?S.mod:{};
+let cloud=null,who=null,note='',syncing=false,more=false,syncT=0;
+function flush(){if(!S.dirty.length)return;const t=Date.now();for(const id of S.dirty)S.mod[id]=t;S.dirty=[];keep();clearTimeout(syncT);syncT=setTimeout(syncNow,900)}
+const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'',trim=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+function cleanItem(id,v){if(!/^[\w-]{1,60}$/.test(id)||!v||typeof v!=='object')return null;const o={at:+v.at||Date.now(),when2:Object.hasOwn(WHEN,v.when2)?v.when2:'someday',done:isDate(v.done)};
+  if(typeof v.base==='boolean')o.base=v.base;if(Number.isFinite(v.rank))o.rank=v.rank;if(v.note)o.note=trim(v.note,600);if(v.c?.title){o.c={};for(const k of['title','price','art','place','when','blurb','step','why'])if(v.c[k])o.c[k]=trim(v.c[k],600)}
+  return Object.hasOwn(BY,id)||o.c?o:null}
+const cleanMe=v=>v&&typeof v==='object'?{name:trim(v.name,18),born:isDate(v.born),skip:!!v.skip&&!v.name}:null;
+// Newest change wins, one piece at a time. A removed piece stays as {m, d:null}, so another device can't bring it back.
+function mergeInto(remote){const R=remote?.items&&typeof remote.items==='object'?remote.items:{},out={};let write=!remote;
+  for(const id of new Set([...Object.keys(R),...Object.keys(S.items),...Object.keys(S.mod),...(S.me?['meta-me']:[])])){if(id==='meta-parcels'||!/^[\w-]{1,60}$/.test(id))continue;
+    const v=valOf(id)??null,lm=id==='meta-me'&&!v?.name?0:S.mod[id]||(v?1:0),rm=+R[id]?.m||0;
+    if(lm>rm){out[id]={m:lm,d:v&&JSON.parse(JSON.stringify(v))};write=true}else if(R[id])out[id]={m:rm,d:R[id].d??null}}
+  const opened=[...new Set([...(Array.isArray(remote?.opened)?remote.opened:[]),...S.opened])].filter(i=>Object.hasOwn(BY,i));if(opened.length!==(remote?.opened?.length||0))write=true;
+  return{doc:{v:1,items:out,opened},write}}
+function takeIn(doc){let changed=false;for(const[id,{m,d}]of Object.entries(doc.items)){if((S.mod[id]||0)>m||S.dirty.includes(id))continue;S.mod[id]=m;const now=JSON.stringify(valOf(id)??null);
+    if(id==='meta-me'){const v=cleanMe(d);if(v&&JSON.stringify(v)!==now){S.me=v;changed=true}continue}
+    const v=d&&cleanItem(id,d);if(JSON.stringify(v||null)===now)continue;if(v)S.items[id]=v;else delete S.items[id];changed=true}
+  if(doc.opened.length!==S.opened.length){S.opened=doc.opened;changed=true}keep();return changed}
+async function syncNow(){if(!cloud||!who)return;if(syncing){more=true;return}syncing=true;const uid=who.uid;
+  try{flush();const doc=await cloud.sync(uid,mergeInto);if(who?.uid===uid){note='Everything is saved.';if(takeIn(doc)){refresh();paintMe()}}}
+  catch(e){console.warn('Sync',e);const c=e?.code||'';note=/permission-denied/.test(c)?"The database refused to save. Check its security rules.":/not-found/.test(c)?"The database doesn't exist yet. Create it in the Firebase console.":'Not synced yet. Your changes are safe on this device and will sync later.'}
+  syncing=false;account();if(more){more=false;syncNow()}}
+const stash=u=>'someday.v1.'+u;
+function onUser(u){who=u?{uid:u.uid,email:u.email||'your account'}:null;
+  if(who&&S.uid&&S.uid!==who.uid){ // someone else on this device: put the first person's list aside, never mix the two
+    try{localStorage.setItem(stash(S.uid),JSON.stringify(S))}catch{}let mine={};try{mine=JSON.parse(localStorage.getItem(stash(who.uid))||'{}')}catch{}
+    S={items:{},opened:[],dirty:[],me:null,mod:{},...mine,uid:who.uid};keep();refresh();paintMe()}
+  if(who){S.uid=who.uid;keep();note='Syncing…';syncNow()}account()}
+async function signIn(){if(!cloud)return;try{await cloud.signIn();if(W.open&&W.dataset.first){for(let i=0;i<40&&(syncing||note==='Syncing…');i++)await new Promise(r=>setTimeout(r,200));if(W.open&&S.me)W.close()}toast('Signed in. Your list is safe.')}
+  catch(e){const c=e?.code||'';if(/popup-closed|cancelled-popup|user-cancelled/.test(c))return;console.warn('Sign-in',e);
+    toast(/popup-blocked/.test(c)?'Your browser blocked the Google window. Allow pop-ups, then try again.':/unauthorized-domain/.test(c)?"This address isn't on Firebase's list of authorised domains yet.":/operation-not-allowed|configuration-not-found/.test(c)?"Google sign-in isn't turned on in Firebase yet.":/network/.test(c)?'No connection. Try again when you\'re online.':/api-key/.test(c)?"The Firebase key isn't right. Check firebase-config.js.":'Sign-in didn\'t work. Try again.')}}
+async function signOut(){clearTimeout(syncT);await syncNow();try{await cloud.leave();toast('Signed out. Your list stays on this device.')}catch(e){console.warn(e)}}
+function account(){const el=$('#acct');$('#signin1').hidden=!cloud||!!who;if(!el)return;el.textContent='';
+  const b=(t,id)=>{const x=document.createElement('button');x.id=id;x.textContent=t;return x},p=(...a)=>{const x=document.createElement('p');x.append(...a);el.append(x)};
+  if(who){p(`Signed in as ${who.email}. ${note}`);p(b('Sync now','sync'),b('Sign out','leave'))}
+  else if(cloud){p("Your list is saved only in this browser. Sign in and it'll be there on any phone.");const g=b('Sign in with Google','signin2');g.className='btn';el.append(g)}
+  else p('Your list is saved only in this browser.')}
+if(window.SOMEDAY_FIREBASE?.apiKey){const t=document.createElement('script');t.src='cloud.js';t.onload=()=>{try{SomedayCloud.start(window.SOMEDAY_FIREBASE,onUser);cloud=SomedayCloud;account()}catch(e){console.warn('Accounts unavailable',e)}};document.head.append(t)}
+addEventListener('online',()=>syncNow());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(S.dirty.length||syncT){clearTimeout(syncT);syncT=0;syncNow()}});
 
 const own=id=>{const c=S.items[id]?.c;return c&&{...(c.blurb?{place:c.place,when:c.when,blurb:c.blurb,step:c.step,why:c.why}:{}),id,room:'own',title:c.title,price:c.price,art:ART.keys.includes(c.art)?c.art:'twosuns',custom:1}};
 const get=id=>BY[id]||own(id);
@@ -333,7 +359,8 @@ function drawList(){
   $('#list').innerHTML=`<div class="wrap"><div class="head"><h2>${S.me?.name?`<bdi>${esc(S.me.name)}</bdi>'s list`:'My list'}</h2>${all.length?`<p>${todo.length} still to live, ${done.length} lived.</p><div class="bar2"><div class="seg">${[['all','Everything'],['todo','To live'],['done','Lived']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}</div>${todo.length>1?'<button class="arr" id="arrange"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V4M2.500 7.500L6 4L9.500 7.500M14 4V16M10.500 12.500L14 16L17.500 12.500"/></svg>Arrange</button>':''}</div><div class="new" id="newrow" ${sample?'':'hidden'}><button class="btn" id="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500Q13.200 10.800 22.500 12Q13.200 13.200 12 22.500Q10.800 13.200 1.500 12Q10.800 10.800 12 1.500Z" fill="var(--red)"/></svg>Surprise me with something new</button>${lastIdea?`<button class="last" id="lastidea">See the last one: ${esc(lastIdea.title)}</button>`:''}</div>`:''}</div>
   ${!all.length?`<div class="hang" style="display:block"><div class="empty"><svg viewBox="0 0 260 250" aria-hidden="true"><path d="M130 0V40M130 40L50 92M130 40L210 92" stroke="var(--ink)" stroke-width="2" fill="none"/><rect x="38" y="90" width="184" height="150" rx="6" fill="#7a2c4b"/><rect x="38" y="90" width="184" height="14" fill="#a44867"/><rect x="58" y="112" width="144" height="110" fill="#fff"/><path d="M58 112H86L58 160Z" fill="#e7def0"/><circle cx="130" cy="167" r="24" fill="#e5202b"/><circle cx="123" cy="159" r="7" fill="#ff8a83"/></svg><h3>Nothing hung yet</h3><p>Put a red dot on anything in the boutique and it hangs here, waiting for you.</p><button class="btn" data-v="browse">Browse the rooms</button></div></div>`
   :`${firsts.length&&filter!=='done'?`<div class="sec"><h3>Do these first</h3><p>They take real planning, and they make the rest easier.</p></div><div class="firsts">${firsts.map(bigCard).join('')}</div>${show.length?'<div class="sec"><h3>What I want most</h3><p>In order. Tap Arrange to change it.</p></div>':''}`:''}${show.length||!firsts.length||filter==='done'?'':'<!--'}<div class="hang">${show.map(p=>card(p,1)).join('')||`<p style="padding:40px 0;grid-column:1/-1">${filter==='done'?'Nothing lived yet. When you do one, tap "I\'ve lived this" to stamp it.':'You\'ve lived everything here. Go and find some more.'}</p>`}</div>${show.length||!firsts.length||filter==='done'?'':'-->'}`}
-  ${todo.length?`<section class="slip"><h3>Someday</h3><p>${esc(nice(today()))}</p><button class="who" id="who">${S.me?.name?`Issued to <bdi>${esc(S.me.name)}</bdi>${age()==null?'':`, aged ${age()}`}`:'Put your name on this'}</button><dl>${todo.map(p=>`<div><dt>${esc(p.title)}</dt><dd>${esc(p.price||'To be decided')}</dd></div>`).join('')}</dl>${first?`<p class="go"><b>Start here.</b> ${esc(first.step)}</p>`:''}<button class="btn" id="copy">Copy my receipt</button></section>`:''}<p class="safe">Your list is saved only in this browser. <button id="backup">Save a backup file</button> <button id="restore">Load a backup file</button></p></div>`}
+  ${todo.length?`<section class="slip"><h3>Someday</h3><p>${esc(nice(today()))}</p><button class="who" id="who">${S.me?.name?`Issued to <bdi>${esc(S.me.name)}</bdi>${age()==null?'':`, aged ${age()}`}`:'Put your name on this'}</button><dl>${todo.map(p=>`<div><dt>${esc(p.title)}</dt><dd>${esc(p.price||'To be decided')}</dd></div>`).join('')}</dl>${first?`<p class="go"><b>Start here.</b> ${esc(first.step)}</p>`:''}<button class="btn" id="copy">Copy my receipt</button></section>`:''}<div class="safe"><div id="acct"></div><p><button id="backup">Save a backup file</button> <button id="restore">Load a backup file</button></p></div></div>`}
+const drawAll=drawList;drawList=function(){drawAll();account()};
 const count=()=>{$('#count').textContent=saved().length};
 function refresh(){count();drawList();$$('[data-dot]').forEach(b=>b.setAttribute('aria-pressed',!!S.items[b.dataset.dot]));parcelText();if($('#piece').open&&cur)acts()}
 
@@ -527,12 +554,9 @@ I.addEventListener('close',()=>{ctl?.abort();ctl=null});
 /* ---------- backup file: moves a list between browsers ---------- */
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'someday',items:S.items,opened:S.opened,me:S.me},null,1)],{type:'application/json'}));a.download=`someday-list-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('#bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());if(d?.app!=='someday'||typeof d.items!=='object')throw 0;const old=JSON.stringify(S),date=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'',items={};
-    for(const[id,v]of Object.entries(d.items)){if(!/^[\w-]{1,60}$/.test(id)||!v||typeof v!=='object')continue;const o={at:+v.at||Date.now(),when2:Object.hasOwn(WHEN,v.when2)?v.when2:'someday',done:date(v.done)};
-      if(v.base)o.base=true;if(Number.isFinite(v.rank))o.rank=v.rank;if(v.note)o.note=cut(v.note,600);if(v.c?.title){o.c={};for(const k of['title','price','art','place','when','blurb','step','why'])if(v.c[k])o.c[k]=cut(v.c[k],600)}
-      if(Object.hasOwn(BY,id)||o.c)items[id]=o}
-    S={...S,items:{...S.items,...items},opened:[...new Set([...S.opened,...(Array.isArray(d.opened)?d.opened:[])])].filter(i=>Object.hasOwn(BY,i)),me:d.me?.name?{name:cut(d.me.name,18),born:date(d.me.born),skip:false}:S.me};
-    keep();filter='all';refresh();paintMe();toast(`${Object.keys(items).length} pieces loaded`,'Undo',()=>{S=JSON.parse(old);keep();refresh();paintMe()})
+  try{const d=JSON.parse(await f.text());if(d?.app!=='someday'||typeof d.items!=='object')throw 0;const old=JSON.stringify(S),items={};for(const[id,v]of Object.entries(d.items)){const o=cleanItem(id,v);if(o)items[id]=o}
+    S={...S,items:{...S.items,...items},opened:[...new Set([...S.opened,...(Array.isArray(d.opened)?d.opened:[])])].filter(i=>Object.hasOwn(BY,i)),me:d.me?.name?cleanMe(d.me):S.me};S.dirty=[...Object.keys(items),...(d.me?.name?['meta-me']:[])];const put=S.dirty;flush();
+    keep();filter='all';refresh();paintMe();toast(`${Object.keys(items).length} pieces loaded`,'Undo',()=>{S={...JSON.parse(old),dirty:put};flush();keep();refresh();paintMe()})
   }catch{toast("That isn't a Someday backup file.")}};
 
 /* ---------- views ---------- */
@@ -576,6 +600,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a')
   else if(d.f){filter=d.f;drawList();$(`[data-f="${d.f}"]`).focus()}
   else if(b.id==='arrange')arrange();
   else if(b.id==='backup')backup();
+  else if(b.id==='signin1'||b.id==='signin2')signIn();
+  else if(b.id==='leave')signOut();
+  else if(b.id==='sync'){note='Syncing…';account();syncNow()}
   else if(b.id==='restore')$('#bfile').click();
   else if(b.id==='sign'||b.id==='who')setup();
   else if(d.make)plan(d.make);
