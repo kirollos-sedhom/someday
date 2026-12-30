@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Someday boutique</title>
+<meta name="description" content="A bucket list that feels like browsing a beautiful boutique.">
+<meta name="theme-color" content="#e5202b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@font-face{font-family:'Tenor Sans';font-weight:400;font-display:swap;src:url(fonts/tenor-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Tenor Sans';font-weight:400;font-display:swap;src:url(fonts/tenor-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(fonts/instrument-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-weight:400;font-display:swap;src:url(fonts/instrument-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Instrument Sans';font-weight:500;font-display:swap;src:url(fonts/instrument-latin-ext-500.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-weight:500;font-display:swap;src:url(fonts/instrument-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(fonts/instrument-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(fonts/instrument-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light;--ink:#1c1440;--ground:#fff;--card:#fff;--red:#e5202b;--red2:#c8141f;--on:#fff;--glass:#ffffffd9;--line:#1c144026;
+--away:#a9cdf0;--wild:#a3d3b0;--table:#ffd06b;--brave:#ff9d84;--made:#cfb9f2;--close:#f8b3c8;--own:#8fd8d3;--spring:cubic-bezier(.3,1.7,.5,1)}
+:root.night{color-scheme:dark;--ink:#fdf1ea;--ground:#120b2b;--card:#241a4a;--red2:#a80f1b;--on:#1c1440;--glass:#241a4ad9;--line:#fdf1ea2e;
+--away:#12305c;--wild:#12402f;--table:#573407;--brave:#631b20;--made:#36205f;--close:#5a1739;--own:#0f474a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background .5s,color .5s}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Tenor Sans',Optima,Candara,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+.btn{min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:var(--on);font-weight:600;transition:transform .25s var(--spring)}.btn:active{transform:scale(.95)}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tag{display:inline-block;position:relative;margin-top:12px;padding:7px 14px 7px 32px;background:var(--card);border-radius:16px 5px 5px 16px;font-weight:600;line-height:1.3;text-align:left}.tag::before{content:"";position:absolute;left:11px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--wall);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.shape svg{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.awn{position:relative;z-index:3;--w:44px;filter:drop-shadow(0 5px 0 #1c144022)}
+.awn>div:first-child{height:62px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-inline:14px}
+.awn>div{background:repeating-linear-gradient(90deg,var(--red) 0 var(--w),var(--red2) 0 calc(var(--w)*2))}
+.awn .sc{height:24px;margin-top:-1px;-webkit-mask:radial-gradient(ellipse 22px 24px at 50% 0,#000 98%,#0000) 0 0/var(--w) 100%;mask:radial-gradient(ellipse 22px 24px at 50% 0,#000 98%,#0000) 0 0/var(--w) 100%}
+.awn h1 button{white-space:nowrap;min-height:46px;font-size:min(33px,calc((100vw - 96px)/(var(--len,7)*.56)))}.awn h1{grid-column:2;color:#fff;font-size:33px;letter-spacing:.01em;padding-top:8px}
+.awn claude-share{grid-column:3;justify-self:end;--claude-color:#fff;--claude-background:transparent}
+.cord{position:absolute;z-index:4;right:18px;top:80px;width:48px;height:112px;transform-origin:top}
+.cord::before{content:"";position:absolute;left:23px;top:0;width:2px;height:74px;background:#fff}
+.cord::after{content:"";position:absolute;left:15px;top:72px;width:18px;height:26px;border-radius:9px 9px 12px 12px;background:#ffd23f;box-shadow:inset -5px 0 0 #d99a1c}
+.cord.pull{animation:pull .5s var(--spring)}@keyframes pull{35%{transform:scaleY(1.3)}}
+.win{margin-top:-24px;display:grid;background:var(--wall);transition:background .5s}
+.win .shape{height:min(47svh,480px);width:100%;display:block}
+.win .say{padding:20px 20px 34px}
+.win h2{font-size:clamp(33px,5vw,60px);margin:4px 0 10px}
+.win .act{display:flex;gap:14px;align-items:center;margin-top:22px}
+.win .about{max-width:34em;margin-top:26px;padding-top:20px;border-top:1.5px solid var(--line)}
+@media(min-width:820px){.win{grid-template-columns:1.15fr 1fr}.win .shape{height:max(560px,76svh)}.win .say{align-self:center;padding:110px 5vw 70px}}
+</style>
+<main id="browse">
+<header class="awn"><div><h1><button id="sign" aria-label="Someday. Change your name or birthday">Someday</button></h1></div><div class="sc"></div></header>
+<button class="cord" id="cord" aria-label="Pull the light cord"></button>
+<section class="win" id="win"></section>
+
+<style>
+.strip{position:sticky;top:0;z-index:5;background:var(--ground);transition:background .5s}
+.strip>div{display:flex;gap:8px;overflow-x:auto;padding:11px max(20px,4vw);scrollbar-width:none;max-width:1240px;margin:auto}
+.strip a{flex:none;display:flex;align-items:center;gap:9px;height:46px;padding:0 17px 0 13px;border-radius:23px;color:var(--ink);text-decoration:none;font-weight:500;transition:background .3s,color .3s}
+.strip i{width:16px;height:20px;background:var(--wall);transition:transform .35s var(--spring);box-shadow:inset 0 0 0 1px #1c144022}
+.strip a[aria-current]{background:var(--ink);color:var(--on)}.strip a[aria-current] i{transform:scale(1.18) rotate(-6deg)}
+.room{background:var(--wall);padding-block:clamp(38px,6vw,76px) clamp(40px,6vw,72px);transition:background .5s}
+.room .top{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.room h2{font-size:clamp(36px,5.2vw,56px)}.room .top p{margin-top:8px;max-width:30em}
+.nav{display:none;gap:10px}.nav button{font-size:28px;line-height:1;padding-bottom:5px;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink)}.nav button:hover{background:var(--ink);color:var(--on)}
+@media(hover:hover) and (min-width:700px){.nav{display:flex}}
+.rail{margin-top:26px;border-top:3px solid var(--ink)}
+.row{display:flex;gap:clamp(20px,3vw,38px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(20px,4vw,calc((100vw - 1240px)/2 + 4vw)) 6px;scroll-padding-inline:max(20px,4vw,calc((100vw - 1240px)/2 + 4vw));scrollbar-width:none}
+.row .piece{flex:0 0 min(70vw,290px);scroll-snap-align:start}
+.piece{position:relative;padding-top:34px}
+.piece::before{content:"";position:absolute;top:0;left:50%;width:1.5px;height:36px;background:var(--ink)}
+.frame{position:relative;transition:transform .5s var(--spring)}
+.shape{display:block;overflow:hidden}
+.frame .shape{width:100%;aspect-ratio:4/5;transition:transform .3s}.frame .shape:active{transform:scale(.97)}
+.night .frame::after{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(closest-side,#ffe2a566,#ffe2a500)}.night .piece{z-index:0}
+.s-away{border-radius:999px 999px 6px 6px}.s-wild{border-radius:6px}.s-table{border-radius:50%}.frame .s-table{aspect-ratio:1}.s-brave{border-radius:6px 120px 6px 6px}.s-made{border-radius:4px 34px 34px 4px}.s-close{clip-path:polygon(0 17%,50% 0,100% 17%,100% 100%,0 100%)}.s-own{border-radius:40px}
+.frame.hit{animation:hit .5s var(--spring)}@keyframes hit{25%{transform:scale(.94) rotate(-1.2deg)}}
+.dot{position:absolute;right:10px;bottom:10px;width:56px;height:56px;border-radius:50%;background:#fff;color:#1c1440;box-shadow:0 5px 14px #1c144047;flex:none}
+.win .dot,.say .dot{position:relative;right:auto;bottom:auto}
+.dot::before,.dot::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:2px;background:#1c1440;border-radius:1px}.dot::after{transform:rotate(90deg)}
+.dot b{position:absolute;z-index:1;inset:7px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff6a62,var(--red) 46%,#c4111d);transform:scale(0);transition:transform .22s ease-in,opacity .22s;opacity:0}
+.dot[aria-pressed=true] b{transform:none;opacity:1}
+.dot.press b{animation:press .5s var(--spring)}@keyframes press{0%{transform:scale(2.7);opacity:0}45%{transform:scale(.84);opacity:1}}
+.dot.press i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--red);animation:ring .6s ease-out forwards}@keyframes ring{to{transform:scale(2.1);opacity:0}}
+.cap{padding-top:16px;display:block;width:100%;text-align:left}.cap h3{font-size:23px}.cap p{margin-top:5px}.cap .tag{margin-top:11px}
+.s-table~.dot{right:3%;bottom:3%}
+</style>
+<nav class="strip" id="strip" aria-label="Rooms"><div></div></nav>
+<div id="rooms"></div>
+
+<style>
+.back{background:#1c1440;color:#fff;padding-block:clamp(44px,6vw,84px) 150px}
+.back .wrap{display:grid;gap:56px}.back h2{font-size:clamp(34px,4.4vw,48px)}.back p{margin-top:10px;max-width:32em}
+@media(min-width:820px){.back .wrap{grid-template-columns:1fr 1.05fr;gap:7vw}}
+.parcel{display:block;width:min(100%,360px);margin:20px auto 0}.parcel svg{display:block;width:100%;overflow:visible}
+.parcel g{transform-box:fill-box}.parcel:hover .lid{transform:translateY(-6px) rotate(-1.5deg)}.lid,.bow,.lite{transition:transform .5s var(--spring),opacity .4s;transform-origin:50% 100%}
+.parcel.go{animation:shake .5s}.parcel.go .bow{transform:translateY(-60px) scale(.3) rotate(40deg);opacity:0}.parcel.go .lid{transform:translate(46px,-90px) rotate(24deg);transition-delay:.35s}.parcel.go .lite{opacity:1;transition-delay:.4s}.lite{opacity:0}
+@keyframes shake{20%{transform:rotate(-3deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-2deg)}}
+form{margin-top:22px;display:grid;gap:18px}label{font-weight:600;display:grid;gap:7px}
+input[type=text]{width:100%;height:54px;border-radius:14px;border:1.5px solid #ffffff66;background:#ffffff14;color:#fff;font:16px 'Instrument Sans',sans-serif;padding:0 16px}input::placeholder{color:#ffffffa6}
+.back :focus-visible,.bar :focus-visible{outline-color:#ffd23f}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:8px;padding:0}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pick label{display:block;position:relative;aspect-ratio:1;border-radius:18px;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;height:100%;border-radius:18px;overflow:hidden;transition:transform .3s var(--spring)}.pick :checked+span{box-shadow:0 0 0 3px #1c1440,0 0 0 6px #ffd23f;transform:scale(.95)}.pick :focus-visible+span{outline:3px solid #fff;outline-offset:7px}
+.back .btn{background:#ffd23f;color:#1c1440}.err{color:#ffd23f;font-weight:500}
+</style>
+<section class="back" id="back-room"><div class="wrap">
+<div><h2>The back room</h2><p id="ptext"></p>
+<button class="parcel" id="parcel" aria-label="Open the parcel"><svg viewBox="0 0 360 330" aria-hidden="true"><ellipse cx="180" cy="306" rx="160" ry="15" fill="#0c0726"/><g class="lite"><path d="M90 160L10-20H350L270 160Z" fill="#ffe9a8" opacity=".5"/><circle cx="180" cy="120" r="64" fill="#fff6d4" opacity=".7"/></g><path d="M52 150H308V296Q308 304 300 304H60Q52 304 52 296Z" fill="#f58aa5"/><path d="M52 150H120V304H60Q52 304 52 296Z" fill="#d9587c"/><path d="M160 150H200V304H160Z" fill="#e5202b"/><path d="M160 150H172V304H160Z" fill="#a8112a"/><g class="lid"><path d="M38 108H322Q330 108 330 116V158H30V116Q30 108 38 108Z" fill="#ffb3c6"/><path d="M30 146H330V158H30Z" fill="#d9587c"/><path d="M160 108H200V158H160Z" fill="#e5202b"/><path d="M160 108H172V158H160Z" fill="#a8112a"/></g><g class="bow"><path d="M176 100Q92 22 78 70Q72 112 176 104Z" fill="#e5202b"/><path d="M176 100Q110 58 100 76Q98 98 176 104Z" fill="#a8112a"/><path d="M184 100Q268 22 282 70Q288 112 184 104Z" fill="#ff4a52"/><path d="M184 100Q250 58 260 76Q262 98 184 104Z" fill="#a8112a"/><path d="M172 106L128 142L150 140L156 156L186 110ZM188 106L232 142L210 140L204 156L174 110Z" fill="#e5202b"/><rect x="162" y="86" width="36" height="30" rx="10" fill="#ff4a52"/></g></svg></button></div>
+<div><h2>Commission your own</h2><p>If it isn't on the walls, describe it and we'll frame it.</p>
+<form id="own" novalidate><label for="otitle">What do you want to do?<input type="text" id="otitle" maxlength="70" placeholder="Learn to sail with my brother"></label>
+<label for="oprice">What will it cost you?<input type="text" id="oprice" maxlength="60" placeholder="Six wet Saturdays"></label>
+<fieldset><legend>Choose the picture</legend><div class="pick" id="pick"></div></fieldset><p class="err" id="oerr" role="alert" hidden></p><div><button class="btn">Hang it on my list</button></div></form></div>
+</div></section>
+</main>
+
+<style>
+#list{min-height:100svh;background:var(--close);padding:44px 0 160px;transition:background .5s}
+#list h2{font-size:clamp(42px,6vw,64px)}#list .head p{margin-top:8px}
+.seg{display:inline-flex;margin-top:22px;padding:4px;border-radius:26px;box-shadow:inset 0 0 0 1.5px var(--ink)}.seg button{min-height:44px;padding:0 17px;border-radius:22px;font-weight:500;transition:background .25s,color .25s}.seg [aria-pressed=true]{background:var(--ink);color:var(--on)}
+.new{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.new .btn{padding:0 22px 0 18px;display:flex;align-items:center;gap:11px}.new .btn svg{width:22px}.new .last{min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.hang{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,230px),1fr));gap:34px clamp(16px,3vw,38px);align-items:start;margin-top:28px;border-top:3px solid var(--ink)}
+.hang .piece:nth-child(even){padding-top:66px}.hang .piece:nth-child(even)::before{height:68px}
+.hang .cap h3{font-size:clamp(18px,2.2vw,23px)}.hang .dot{transform:scale(.82);transform-origin:100% 100%}
+.live{margin-top:12px;min-height:44px;padding:0 17px;border-radius:22px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.bar2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}.bar2 .seg{margin:0}.arr{min-height:52px;padding:0 20px 0 16px;border-radius:26px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:inset 0 0 0 1.5px var(--ink)}.arr svg{width:20px}
+.sec{margin-top:46px}.sec h3{font-size:clamp(29px,3.6vw,38px)}.sec p{margin-top:6px;max-width:34em}
+.firsts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px clamp(20px,3vw,44px);margin-top:20px;border-top:3px solid var(--ink);padding-top:26px}
+.firsts .piece{padding:0;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:18px;align-items:center}.firsts .piece::before{display:none}.firsts .cap{padding:0}.firsts .cap h3{font-size:clamp(23px,2.6vw,29px)}.firsts .live{display:block;width:100%;max-width:230px;padding:0 8px;margin-top:9px}.firsts .make{margin-top:14px;background:var(--ink);color:var(--on)}.firsts .dot{transform:scale(.82);transform-origin:100% 100%}
+.hang .live{display:block;width:100%;max-width:230px;padding:0 8px;margin-top:9px}.hang .make{margin-top:14px;background:var(--ink);color:var(--on);transition:transform .25s var(--spring)}.make:active{transform:scale(.95)}
+.stamp{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px;border-radius:50%;border:3px solid #fff;outline:1.5px solid #fff;outline-offset:-9px;background:#e5202bd9;color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(-14deg);pointer-events:none;font:23px/1 'Tenor Sans',sans-serif}.stamp small{font:500 13px/1.2 'Instrument Sans',sans-serif;margin-top:5px;display:block}
+.stamp.new{animation:slam .5s cubic-bezier(.3,1.4,.5,1)}@keyframes slam{0%{transform:rotate(12deg) scale(3);opacity:0}55%{transform:rotate(-17deg) scale(.9);opacity:1}}
+.empty{display:grid;justify-items:center;text-align:center;gap:16px;padding:44px 0}.empty svg{width:min(270px,70vw)}.empty h3{font-size:30px}.empty p{max-width:26em}
+.safe{max-width:420px;margin:26px auto 0;text-align:center}.safe button{min-height:44px;padding:0 8px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.slip{max-width:420px;margin:70px auto 0;background:#fff;color:#1c1440;padding:34px 26px 44px;--z:14px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(var(--z)*2) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(var(--z)*2) 100%}
+.slip h3{font-size:30px;text-align:center}.slip>p{text-align:center;margin-top:4px}
+.slip dl{margin:22px 0;border-block:1.5px dashed #1c144066;padding-block:8px}.slip dl div{padding:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.slip dt{font-weight:600}.slip dd{margin:0;text-align:right}
+.slip .go{text-align:left;margin-bottom:20px}.slip .btn{width:100%;background:#1c1440;color:#fff}
+</style>
+<main id="list" hidden></main>
+
+<style>
+.bar{position:fixed;z-index:9;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.tabs,.bell{height:62px;background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border-radius:31px;box-shadow:0 12px 34px #1c144040,inset 0 0 0 1px var(--line)}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;width:246px}
+.tabs::before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc(50% - 5px);border-radius:26px;background:var(--ink);transition:transform .45s cubic-bezier(.3,1.35,.5,1)}.tabs.l::before{transform:translateX(100%)}
+.tabs button{position:relative;border-radius:26px;font-weight:600;transition:color .3s;display:flex;align-items:center;justify-content:center;gap:8px}.tabs [aria-pressed=true]{color:var(--on)}
+#count{min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--red);color:#fff;font-size:14px;line-height:24px}#count.bump{animation:bump .5s var(--spring)}@keyframes bump{40%{transform:scale(1.55)}}
+.bell{width:62px;display:grid;place-items:center}.bell svg{width:32px;transform-origin:50% 80%}.bell:hover svg,.ringing{animation:ringing .6s}@keyframes ringing{15%,55%{transform:rotate(-9deg)}35%,75%{transform:rotate(9deg)}}
+.fly{position:fixed;z-index:20;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--red);pointer-events:none;left:0;top:0}
+.toast{position:fixed;z-index:21;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--on);border-radius:24px;min-height:48px;padding:0 20px;display:flex;align-items:center;gap:16px;font-weight:500;width:max-content;max-width:calc(100vw - 32px);animation:tin .35s var(--spring)}.toast button{font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:48px}@keyframes tin{from{transform:translate(-50%,20px);opacity:0}}
+dialog{border:0;padding:0;color:var(--ink);background:var(--wall,var(--ground));width:100%;max-width:none;max-height:none;height:min(94svh,860px);margin:auto 0 0;border-radius:30px 30px 0 0;overflow:hidden auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0c072699}
+dialog[open]{animation:up .42s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(100%)}}.vt dialog[open]{animation:none}
+dialog .x{position:sticky;z-index:2;top:14px;float:right;margin:14px 14px -58px 0;width:44px;height:44px;border-radius:50%;background:#fff;color:#1c1440;box-shadow:0 3px 10px #1c144040}.x::before,.x::after{content:"";position:absolute;inset:0;margin:auto;width:17px;height:2px;background:#1c1440;transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+#piece .shape{width:100%;height:min(48svh,430px)}#piece .say{padding:24px 22px 34px}#piece h2{font-size:clamp(33px,5vw,46px)}#piece .blurb{margin-top:16px;max-width:38em}
+#piece dl{margin:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-block:1.5px solid var(--line);padding-block:16px}dt{font-weight:600}dd{margin:0}#piece .step{grid-column:1/-1}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.acts .seg{margin:0;width:100%;max-width:400px}.acts .seg button{flex:1;padding:0 8px}.acts .btn{flex:1 1 auto}@media(max-width:819px){.acts:has([data-add]){position:sticky;bottom:0;margin:0 -22px -34px;padding:12px 22px 20px;background:var(--wall)}}
+.btn .d{display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:-2px}
+#plan{height:fit-content;max-height:94svh}#plan .in{padding:30px 22px 28px;display:grid;gap:18px}#plan h2{font-size:clamp(30px,4.6vw,40px);padding-right:52px}#plan .in>div>p{margin-top:8px;max-width:36em}
+#plan textarea{display:block;width:100%;min-height:88px;resize:vertical;border:1.5px solid var(--ink);border-radius:14px;background:var(--card);color:var(--ink);font:16px/1.45 'Instrument Sans',sans-serif;padding:12px 14px}#plan textarea::placeholder{color:var(--ink);opacity:.65}
+#ptxt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;color:#1c1440;border-radius:5px;padding:20px 18px;font:16px/1.5 'Instrument Sans',sans-serif;max-height:36svh;overflow:auto;user-select:text;-webkit-user-select:text}#plan .foot{position:sticky;bottom:0;min-height:0;margin:-8px -22px -28px;padding:8px 22px 22px;background:var(--wall)}#plan .foot .btn{width:100%}
+#idea{--wall:var(--own);height:fit-content;max-height:94svh}#idea .in{padding:30px 22px 0;display:grid;gap:24px}#idea h2{font-size:clamp(30px,4.6vw,42px);padding-right:52px}#idea .in>div>p{margin-top:8px;max-width:36em}#idea h3{font-size:24px}
+#idea .got{display:grid;gap:18px}#idea .got .shape{width:min(230px,62vw);aspect-ratio:4/5;margin:auto;animation:rise .6s var(--spring)}#idea .got h2{padding:0}#idea .got p{margin-top:12px}#idea .got .facts{margin-top:8px}
+.pats{list-style:none;padding:0;margin:14px 0 0;border-top:1.5px solid var(--line)}.pats li{padding:14px 0;border-bottom:1.5px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;animation:tin2 .4s}@keyframes tin2{from{opacity:0}}.ev{display:flex}.ev .shape{width:46px;height:57px;border-radius:6px;box-shadow:0 0 0 2.5px var(--wall)}.ev .shape+.shape{margin-left:-20px}
+.fan{display:flex;justify-content:center;padding:26px 0 10px}.fan .shape{width:84px;height:105px;border-radius:8px;box-shadow:0 0 0 3px var(--wall);margin:0 -13px;animation:nod 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}@keyframes nod{50%{transform:translateY(-14px) rotate(3deg)}}
+#idea .foot{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;margin:0 -22px;padding:12px 22px 22px;background:var(--wall)}#idea .foot .btn{flex:1 1 auto}
+#setup{--wall:var(--away);height:fit-content;max-height:94svh}#setup .awn>div:first-child{display:block;text-align:center;height:92px;padding-top:26px}#setup .awn p{font:36px/1.1 'Tenor Sans',Optima,sans-serif;color:#fff;white-space:nowrap;font-size:min(38px,calc((min(100vw,480px) - 48px)/(var(--len,7)*.56)))}
+#setup form{margin:0;padding:26px 22px 28px;gap:20px}#setup h2{font-size:32px}#setup form>div>p{margin-top:8px}#setup input,#setup select{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:16px 'Instrument Sans',sans-serif;padding:0 14px}#setup select{appearance:none;-webkit-appearance:none}#setup ::placeholder{color:var(--ink);opacity:.6}
+.bd{display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:10px}#setup .err{color:var(--ink);font-weight:600}#setup .foot{display:flex;flex-wrap:wrap;gap:10px}#setup .foot .btn{flex:1 1 auto}
+canvas.dust{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-events:none}.gone{visibility:hidden}#piece .shape{position:relative}.slip .who{min-height:44px;display:block;margin:2px auto 0;text-decoration:underline;text-decoration-color:#1c144055;text-underline-offset:4px}
+#sort{--wall:var(--close);height:min(94svh,860px);overflow:hidden}#sort[open]{display:flex;flex-direction:column}#sort .top{padding:28px 22px 16px}#sort h2{font-size:32px;padding-right:52px}#sort .top p{margin-top:6px}#sort ul{flex:1;list-style:none;margin:0;padding:0 14px 10px;overflow:auto;overscroll-behavior:contain;position:relative}
+#sort li{display:grid;grid-template-columns:44px minmax(0,1fr) auto 48px;gap:12px;align-items:center;min-height:66px;padding:5px 2px 5px 8px;border-radius:16px;background:var(--wall);border-bottom:1.5px solid var(--line);position:relative}#sort li.h{display:block;min-height:0;padding:20px 8px 10px;font:22px/1.15 'Tenor Sans',Optima,sans-serif}#sort li.h small{display:block;font:15px/1.4 'Instrument Sans',sans-serif;margin-top:3px}
+#sort .shape{width:44px;height:52px;border-radius:7px}#sort .up{min-height:44px;padding:0 13px;border-radius:22px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--ink)}#sort .grip{width:48px;height:56px;display:grid;place-items:center;touch-action:none;cursor:grab}.grip svg{width:22px;pointer-events:none}#sort li.lift{z-index:3;background:var(--card);box-shadow:0 14px 30px #1c144050;border-color:transparent;transition:none}#sort .foot{padding:12px 22px 22px}#sort .foot .btn{width:100%}
+#setup .have{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#desk .x,#plan .x,#idea .x,#sort .x{position:absolute;right:14px;top:14px;margin:0}#desk .in{padding:30px 22px 40px;text-align:center}#desk h2{font-size:36px;margin-bottom:22px}#desk .big{width:132px;margin:0 auto 14px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 24px}.chips button{min-height:46px;padding:0 18px;border-radius:23px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:500}.chips [aria-pressed=true]{background:var(--ink);color:var(--on)}
+#pickd{margin-top:28px}#pickd .frame{width:min(210px,60vw);margin:0 auto 16px;animation:rise .55s var(--spring)}@keyframes rise{from{transform:translateY(40px) scale(.7);opacity:0}}#pickd h3{font-size:27px}#pickd .btn{margin-top:16px}
+@media(min-width:820px){dialog{margin:auto;border-radius:30px;width:min(960px,92vw);height:min(660px,90svh)}#desk{width:520px}#sort{width:560px;height:min(780px,90svh)}#setup{width:480px;height:auto}#plan{width:600px;height:auto}#idea{width:660px}#idea .in{padding-inline:36px}#idea .foot{margin-inline:-36px;padding-inline:36px}#idea .got{grid-template-columns:200px 1fr;align-items:center;gap:30px;padding-right:30px}#idea .got .shape{width:200px}dialog[open]{animation:none}#piece .g{display:grid;grid-template-columns:1fr 1fr;min-height:100%}#piece .g>.shape{height:100%;min-height:min(660px,90svh);max-height:min(660px,90svh);position:sticky!important;top:0}#piece .say{padding:64px 40px 36px;align-self:center}}
+::view-transition-group(piece){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.9,.3,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.conf{position:fixed;z-index:22;border-radius:50%;pointer-events:none}
+</style>
+<div class="bar"><div class="tabs" id="tabs"><button data-v="browse" aria-pressed="true">Browse</button><button data-v="list" aria-pressed="false">My list <span id="count">0</span></button></div>
+<button class="bell" id="bell" aria-label="Ring the concierge"><svg viewBox="0 0 64 56" aria-hidden="true"><path d="M8 42a24 24 0 0 1 48 0Z" fill="#f3b32c"/><path d="M8 42a24 24 0 0 1 20-23.700Q18 28 19 42Z" fill="#ffdc75"/><rect x="28" y="8" width="8" height="9" rx="3" fill="#c98a12"/><rect x="3" y="43" width="58" height="8" rx="4" fill="#e5202b"/></svg></button></div>
+<dialog id="piece" aria-label="Piece details"></dialog>
+<dialog id="plan" aria-labelledby="planh"></dialog>
+<input type="file" id="bfile" accept=".json,application/json" hidden>
+<dialog id="setup" aria-labelledby="seth"><div class="awn" aria-hidden="true"><div><p id="signp">Someday</p></div><div class="sc"></div></div>
+<form id="me" novalidate autocomplete="off"><div><h2 id="seth">Whose shop is this?</h2><p>We'll paint your name on the awning.</p></div>
+<label for="sname">Your name<input type="text" id="sname" maxlength="18" autocomplete="given-name"></label>
+<fieldset><legend>Your birthday</legend><div class="bd"><input type="text" inputmode="numeric" id="sday" maxlength="2" placeholder="Day" aria-label="Day"><select id="smonth" aria-label="Month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><input type="text" inputmode="numeric" id="syear" maxlength="4" placeholder="Year" aria-label="Year"></div></fieldset>
+<p>Used only to work out your age. It stays in this browser, with your list.</p>
+<p class="err" id="serr" role="alert" hidden></p><div class="foot"><button class="btn">Open the shop</button><button type="button" class="btn line" id="notnow">Not now</button></div><button type="button" class="have" id="have">I have a backup file</button></form></dialog>
+<dialog id="sort" aria-labelledby="sorth"></dialog>
+<dialog id="idea" aria-label="Something new from Claude"></dialog>
+<dialog id="desk" aria-labelledby="deskh"><button class="x" aria-label="Close"></button><div class="in"><svg class="big" id="bigbell" viewBox="0 0 64 56" aria-hidden="true"><path d="M8 42a24 24 0 0 1 48 0Z" fill="#f3b32c"/><path d="M8 42a24 24 0 0 1 20-23.700Q18 28 19 42Z" fill="#fff0bd"/><rect x="28" y="8" width="8" height="9" rx="3" fill="#c98a12"/><rect x="3" y="43" width="58" height="8" rx="4" fill="#e5202b"/></svg><h2 id="deskh">What are you after?</h2>
+<p>I can spare</p><div class="chips" data-q="t"><button data-a="1" aria-pressed="true">A day</button><button data-a="2" aria-pressed="false">A trip</button><button data-a="3" aria-pressed="false">A year or more</button></div>
+<p>I'd like to feel</p><div class="chips" data-q="f"><button data-a="awe" aria-pressed="true">Awestruck</button><button data-a="brave" aria-pressed="false">Brave</button><button data-a="cosy" aria-pressed="false">Close to someone</button><button data-a="proud" aria-pressed="false">Proud</button></div>
+<button class="btn" id="ring">Ring the bell</button><div id="pickd" aria-live="polite"></div></div></dialog>
+
+<script src="art.js"></script>
+<script>
+{
+const ROOMS=[
+['away','Far away','Places worth the jet lag.'],
+['wild','Out in the wild','You can\'t book these. You can only turn up.'],
+['table','At the table','Eat it once and talk about it for years.'],
+['brave','Slightly terrifying','Your knees will object. Go anyway.'],
+['made','Made by you','Slow things, finished with your own hands.'],
+['close','Close to home','No passport needed, and often the hardest to get round to.']];
+// id, room, title, place, when, price, blurb, first step, time (1 day, 2 trip, 3 year+), feelings
+const DATA=`aurora|away|Fall asleep under the northern lights|Finnish Lapland|September to March|One cold night, wide awake|A glass roof, a warm bed and a sky that may or may not perform. When it does, nobody in the cabin says a word.|Pick a week close to a new moon and book two or three nights, so one cloudy one can't spoil it.|2|awe cosy
+balloons|away|Float over Cappadocia at sunrise|Göreme, Türkiye|April to November|A 4 am alarm|You leave the ground in the dark. Then the sun arrives, and a hundred other balloons are up there with you.|Book the flight for your first morning. If wind cancels it, you still have the rest of the trip.|2|awe
+lanterns|away|Let go of a lantern in Chiang Mai|Northern Thailand|November full moon|One wish, chosen carefully|During Yi Peng, thousands of paper lanterns go up together. Yours is easy to follow for about ten seconds.|Look up the next Yi Peng dates and reserve a place at an organised release.|2|awe cosy
+desert|away|Sleep in the Sahara with no roof|Merzouga, Morocco|October to April|Sand in everything you own|The fire goes out and the sky gets louder. You'll understand why people used to navigate by this.|Choose a camp that lets you drag your mattress outside. Ask before you pay.|2|awe
+train|away|Wake up somewhere else by sleeper train|London to the Highlands|Any season|One night of being gently rocked|Go to bed in a city. Raise the blind to deer, lochs and a cup of tea balanced on the sill.|Check when bookings open for the Caledonian Sleeper and set a reminder.|2|cosy
+glow|wild|Paddle through water that lights up|Vieques, Puerto Rico|Around a new moon|One very dark night|Every stroke switches the bay on. The light comes from living plankton, startled into glowing by your paddle.|Match your dates to a new moon first. Everything else can move.|2|awe
+sakura|wild|Walk under the cherry blossom|Yoshino, Japan|Early to mid April|Perfect timing, or luck|A whole mountainside goes pink for about a week. Half the beauty is knowing it's already falling.|Follow the blossom forecast from January and keep your dates loose.|2|awe cosy
+whale|wild|Hear a whale breathe|Húsavík, Iceland|May to September|Two layers more than you think|Before you see it, you hear it: one enormous exhale across flat water. Then the tail goes up.|Choose a small-boat operator and ask how they keep their distance.|2|awe
+sequoia|wild|Stand beside the largest tree alive|Sequoia National Park, USA|May to October|Feeling extremely small|General Sherman is about 84 metres tall and roughly 2,200 years old. It has seen people like you before.|Arrive before nine in the morning, when the trail is close to silent.|2|awe
+eclipse|wild|See day turn to night|Luxor, Egypt|2 August 2027|Six minutes you can't replay|Birds go quiet, the temperature drops and the Sun becomes a hole in the sky. Near Luxor, totality lasts about six minutes.|Book a bed on the path of totality now. Rooms are the scarce part.|2|awe
+pasta|table|Learn pasta from someone's nonna|Bologna, Italy|Any season|Being told you're doing it wrong|There is no recipe. There is only her hand on yours, and the word "ancora" until the dough is right.|Look for a class in a home kitchen, not a cookery school.|2|cosy proud
+sushi|table|Sit at an eight-seat sushi counter|Tokyo, Japan|Any season|Putting your phone away|One chef, eight seats, no menu. Each piece is handed over at the exact second it should be eaten.|Ask your hotel to reserve for you. Many counters only take bookings that way.|2|awe
+bread|table|Bake a loaf from your own starter|Your kitchen|This weekend|One week of feeding flour|It bubbles, it sulks, it smells of apples. Then one morning the crust sings as it cools.|Mix equal weights of flour and water in a jar tonight. That's the whole first day.|1|proud cosy
+olives|table|Bring in an olive harvest|Crete, Greece|October to December|Sore arms by lunchtime|Nets under the trees, a long lunch in the grove and oil so fresh it catches in your throat.|Write to two or three small farms in summer and offer a week of work.|2|proud cosy
+longtable|table|Set one long table for everyone you love|Any garden with fairy lights|One warm evening|Borrowing chairs from neighbours|Twenty people, too much bread, and two friends from different parts of your life discovering each other.|Pick the date before the menu, and send it to five people today.|1|cosy proud
+skydive|brave|Jump out of a perfectly good plane|A drop zone near you|A clear day|Ten seconds of regret|The door opens and every sensible part of you votes no. A minute of free fall later, you want to go again.|Book a tandem jump and pay the deposit. That's the part that takes courage.|1|brave
+scuba|brave|Breathe underwater|The Red Sea, Egypt|All year|Trusting a small hose|The first breath feels like breaking a rule. By the third day you're hanging still beside a turtle.|Try a one-hour pool session before you commit to an open water course.|2|brave proud
+marathon|brave|Run a marathon|Whichever city you love|Four to six months ahead|Most of your Sunday mornings|The race is the celebration. The real thing is the winter of cold runs nobody clapped for.|Run for ten minutes tomorrow, slowly enough to talk.|3|brave proud
+summit|brave|Watch sunrise from the top of Africa|Kilimanjaro, Tanzania|January to March, June to October|Six hours uphill in the dark|You climb the last night by head torch, one slow step at a time. At 5,895 metres, the Sun comes up below you.|Choose a route of seven days or longer. Slower climbs give your body time to adjust.|3|brave awe
+stage|brave|Tell a true story on a stage|Any open mic|A Tuesday night|Shaking hands, briefly|Five minutes, one microphone, no slides. Somewhere in the middle the room leans in.|Go once as a listener. Sign up for the next one before you leave.|1|brave proud
+book|made|Finish the book you keep mentioning|One particular chair|Before work|Three hundred words a day|It'll be bad for months. Then a paragraph will surprise you, and you'll know it's really happening.|Write the last page tonight. It gives the rest somewhere to go.|3|proud brave
+bowl|made|Throw a bowl and eat from it|A pottery studio|One afternoon, then a few more|Clay up to both elbows|It'll lean. It'll be heavier than it looks. You'll use it every morning and refuse to replace it.|Book a single wheel class. Wear something you don't love.|1|proud
+piano|made|Play one piece by heart|Any piano in any room|About a year|Fifteen patient minutes a day|One piece, properly learned, so that when you pass a piano in a station you can simply sit down.|Choose the piece first, then find a teacher willing to start from it.|3|proud
+language|made|Dream in another language|Inside your own head|You won't get to choose the night|Years of small mistakes|One night somebody in your dream will say something ordinary, and you'll wake up realising it wasn't in your own language.|Say one sentence aloud to a real person this week.|3|awe proud brave
+cabin|made|Build a small cabin by the water|Somewhere without signal|Two summers|Several bruised thumbs|A door you hung, a step that creaks because of you, and a stove that takes exactly one evening to forgive you.|Spend a weekend helping on someone else's build before you buy anything.|3|proud cosy
+parents|close|Drive your parents back to where they grew up|Their old street|While you still can|A long drive and good questions|They'll point at a car park and describe a bakery. Record it. You'll want the voice as much as the story.|Ask them tonight which house they'd want to see first.|2|cosy
+letters|close|Write letters to open in ten years|Your kitchen table|One quiet Sunday|Saying it plainly|One to yourself, one to someone you love. Ordinary details age best: what you ate, what you were worried about.|Write the date, then describe the room you're in. The rest follows.|1|cosy brave
+dance|close|Learn one proper dance for the kitchen|Between the fridge and the table|Tuesday, after dinner|A few stepped-on toes|You don't need the floor or the shoes. You need one song, one turn and someone willing to laugh.|Pick the song. Learn eight counts of it this week.|1|cosy proud
+twosuns|close|Watch the sun rise and set in one day|The same bench, twice|A clear forecast|One whole day, unspent|Meet in the dark with a flask. Come back in the evening to the same seat and compare notes on what changed.|Look up both times for this Saturday and text one person.|1|awe cosy
+hammock|close|Disappear for a day without a phone|As far as a hammock|Any day off|Not knowing what you missed|The first hour itches. By the afternoon you've finished half a book and noticed what birds sound like.|Tell the three people who'd worry, then leave the phone in a drawer.|1|cosy brave
+lighthouse|own|Spend a night in a lighthouse|Norway's coast|The stormier the better|Two hundred stairs, twice|Some retired keepers' houses now take guests. Bring soup, a thick jumper and someone who likes weather.|Search for a lighthouse stay you can reach by boat.|2|cosy awe
+rocket|own|Feel a rocket leave the planet|Cape Canaveral, USA|Launch days slip, so stay flexible|A stiff neck|You see the light first. Several seconds later the sound arrives and goes straight through your ribs.|Check the launch schedule, then plan several spare days around one date.|2|awe
+treehouse|own|Build the treehouse you were promised|The best tree you know|One long summer|Admitting you're still seven|A ladder, a lantern and a strict password policy. Adults are allowed in if they bring biscuits.|Find the tree. Sit under it and draw something badly.|3|proud cosy`.split('\n').map(l=>{const [id,room,title,place,when,price,blurb,step,t,f]=l.split('|');return{id,room,title,place,when,price,blurb,step,t:+t,f:f.split(' ')}});
+const BY=Object.fromEntries(DATA.map(p=>[p.id,p])),SHOP=DATA.filter(p=>p.room!=='own'),SECRET=DATA.filter(p=>p.room==='own');
+const WHEN={soon:'Soon',decade:'This decade',someday:'Someday'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const today=()=>{const d=new Date;return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const nice=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+
+/* ---------- saved state: this browser first, then the artifact's private store ---------- */
+const KEY='someday.v1';let S={items:{},opened:[],dirty:[],me:null},col=null,busy=false;
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const valOf=id=>id==='meta-parcels'?{opened:S.opened}:id==='meta-me'?S.me:S.items[id];
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const touch=id=>{if(!S.dirty.includes(id))S.dirty.push(id);keep();flush()};
+async function flush(){
+  if(!col||busy)return;busy=true;
+  try{while(S.dirty.length){const id=S.dirty[0],v=valOf(id),was=JSON.stringify(v);
+    await(v?col.doc(id).set(JSON.parse(was)):col.doc(id).delete());
+    if(JSON.stringify(valOf(id))===was)S.dirty=S.dirty.filter(x=>x!==id);keep()}}
+  catch(e){console.warn('Not synced yet',e)}busy=false}
+(async()=>{try{
+  if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user){welcome();return}
+  const id=await user.id();if(!id)return;const c=db.collection('data/users/'+id);
+  c.onSnapshot(s=>{if(s.metadata?.fromCache)return;
+    const next={};let opened=S.opened,me=S.me;
+    s.docs.forEach(d=>{const v=d.data();if(d.id==='meta-parcels')opened=[...new Set([...S.opened,...(v.opened||[])])];else if(d.id==='meta-me'){if(!S.dirty.includes('meta-me'))me={name:String(v.name||''),born:String(v.born||''),skip:!!v.skip}}else if(!S.dirty.includes(d.id))next[d.id]={...v}});
+    for(const k of S.dirty)if(S.items[k])next[k]=S.items[k];
+    const same=JSON.stringify(Object.entries(next).sort())===JSON.stringify(Object.entries(S.items).sort())&&opened.length===S.opened.length&&JSON.stringify(me)===JSON.stringify(S.me);
+    S.items=next;S.opened=opened;S.me=me;keep();col=c;flush();if(!same){refresh();paintMe()}welcome()},e=>console.warn('Sync stopped',e));
+}catch(e){console.warn('Saving in this browser only',e)}})();
+
+const own=id=>{const c=S.items[id]?.c;return c&&{...(c.blurb?{place:c.place,when:c.when,blurb:c.blurb,step:c.step,why:c.why}:{}),id,room:'own',title:c.title,price:c.price,art:ART.keys.includes(c.art)?c.art:'twosuns',custom:1}};
+const get=id=>BY[id]||own(id);
+const saved=()=>Object.keys(S.items).filter(get).map(id=>({...get(id),...S.items[id],id}));
+
+/* ---------- who this shop belongs to ---------- */
+const age=(on=today())=>{const b=S.me?.born;if(!/^\d{4}-\d\d-\d\d$/.test(b||''))return null;const a=on.slice(0,4)-b.slice(0,4)-(on.slice(5)<b.slice(5)?1:0);return a>=0?a:null};
+const isBday=()=>!!S.me?.born&&S.me.born.slice(5)===today().slice(5);
+const paint=(el,name)=>{el.textContent='';if(name){const b=document.createElement('bdi');b.textContent=name;el.append(b,"'s Someday")}else el.textContent='Someday';el.style.setProperty('--len',name?name.length+10:7)};
+const W=$('#setup');let asked=0;
+function paintMe(){paint($('#sign'),S.me?.name);$('#sign').setAttribute('aria-label',(S.me?.name?S.me.name+"'s ":'')+'Someday. Change your name or birthday');drawWin();if(W.open&&S.me&&W.dataset.first)W.close()}
+function setup(first){W.dataset.first=first?'1':'';const m=S.me||{};
+  if(!first){const[y,mo,d]=(m.born||'').split('-');$('#sname').value=m.name||'';$('#sday').value=d?+d:'';$('#smonth').value=mo?+mo:'';$('#syear').value=y||''}
+  $('#seth').textContent=first?'Whose shop is this?':'Change the sign';$('#notnow').textContent=first?'Not now':'Cancel';$('#me .btn').textContent=first?'Open the shop':'Save';$('#serr').hidden=true;paint($('#signp'),$('#sname').value.trim());W.showModal();if(matchMedia('(hover:hover)').matches)$('#sname').focus()}
+function welcome(){if(S.me||asked)return;if($('dialog[open]')){setTimeout(welcome,1500);return}asked=1;setup(true)}
+const leaveSetup=()=>{if(W.dataset.first&&!S.me){S.me={name:'',born:'',skip:true};touch('meta-me')}W.close()};
+$('#sname').addEventListener('input',e=>paint($('#signp'),e.target.value.trim()));
+$('#notnow').onclick=leaveSetup;$('#have').onclick=()=>$('#bfile').click();W.addEventListener('cancel',e=>{e.preventDefault();leaveSetup()});
+$('#me').onsubmit=e=>{e.preventDefault();const bad=(m,i)=>{$('#serr').textContent=m;$('#serr').hidden=false;$(i).focus()};
+  const name=$('#sname').value.trim(),d=$('#sday').value.trim(),m=$('#smonth').value,y=$('#syear').value.trim();let born='';
+  if(!name)return bad('Add your name so we can paint the sign.','#sname');
+  if(d||m||y){if(!d)return bad('Add the day you were born.','#sday');if(!m)return bad('Choose the month you were born.','#smonth');if(!/^\d{4}$/.test(y))return bad('Write the year with four digits, like 1990.','#syear');
+    const t=new Date(+y,m-1,+d);born=`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+    if(!/^\d+$/.test(d)||t.getMonth()!==m-1||t.getDate()!==+d)return bad("That day doesn't exist in that month. Check the day.",'#sday');
+    if(+y<1900||born>today())return bad('Check the year. It should be between 1900 and today.','#syear')}
+  const first=W.dataset.first;S.me={name,born,skip:false};touch('meta-me');W.close();e.target.reset();refresh();paintMe();toast(first?`Welcome in, ${name}.`:'Sign repainted')};
+
+/* ---------- pieces ---------- */
+const dotBtn=p=>`<button class="dot" data-dot="${esc(p.id)}" aria-pressed="${!!S.items[p.id]}" aria-label="Red dot: ${esc(p.title)}"><b></b></button>`;
+const shape=(p,cls='s-'+p.room)=>`<button class="shape ${cls}" data-open="${esc(p.id)}" tabindex="-1" aria-hidden="true">${ART.svg(p.art||p.id)}</button>`;
+const stamp=p=>`<span class="stamp">Lived<small>${esc(nice(p.done))}</small></span>`;
+const card=(p,mine)=>`<article class="piece" data-id="${esc(p.id)}"><div class="frame">${shape(p)}${mine&&p.done?stamp(p):''}${dotBtn(p)}</div><button class="cap" data-open="${esc(p.id)}"><h3>${esc(p.title)}</h3>${mine?`<p>${p.done?'Lived '+esc(nice(p.done))+(age(p.done)==null?'':', aged '+age(p.done)):WHEN[p.when2]||'Someday'}</p>`:`<p>${esc(p.place)}</p><p class="tag">${esc(p.price)}</p>`}</button>${mine&&!p.done?`<button class="live make" data-make="${esc(p.id)}">Make this happen</button><button class="live" data-live="${esc(p.id)}">I've lived this</button>`:''}</article>`;
+
+const d0=new Date,dayNo=Math.floor((Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5);
+const hero=SHOP[(dayNo*7+2)%SHOP.length];
+const drawWin=()=>{$('#win').style.setProperty('--wall',`var(--${hero.room})`);$('#win').innerHTML=`<button class="shape" data-open="${hero.id}" tabindex="-1" aria-hidden="true">${ART.svg(hero.id)}</button><div class="say"><p>${isBday()?`Happy birthday${S.me.name?`, <bdi>${esc(S.me.name)}</bdi>`:''}. `:''}In the window <span id="tod">${root.classList.contains('night')?'tonight':'today'}</span></p><h2>${hero.title}</h2><p>${hero.place}</p><p class="tag">${hero.price}</p><div class="act"><button class="btn" data-open="${hero.id}">Look closer</button>${dotBtn(hero)}</div><p class="about">Things to do with your life, priced in early alarms and nerve. Put a red dot on the ones you want.</p></div>`};
+$('#strip div').innerHTML=ROOMS.map(([k,n])=>`<a href="#${k}" style="--wall:var(--${k})"><i class="s-${k}"></i>${n}</a>`).join('');
+$('#rooms').innerHTML=ROOMS.map(([k,n,l])=>`<section class="room" id="${k}" style="--wall:var(--${k})"><div class="wrap top"><div><h2>${n}</h2><p>${l}</p></div><div class="nav"><button data-go="-1" aria-label="Previous pieces in ${n}">‹</button><button data-go="1" aria-label="More pieces in ${n}">›</button></div></div><div class="rail"><div class="row">${SHOP.filter(p=>p.room===k).map(p=>card(p)).join('')}</div></div></section>`).join('');
+$('#pick').innerHTML=['twosuns','summit','glow','cabin','longtable','train','lanterns','hammock'].map((k,i)=>`<label><input type="radio" name="oart" id="oart-${k}" value="${k}" ${i?'':'checked'} aria-label="${['Sunrise and sunset','Mountain','Water at night','Cabin','Dinner table','Train window','Lanterns','Beach'][i]}"><span class="shape">${ART.svg(k)}</span></label>`).join('');
+
+/* ---------- my list ----------
+   Groundwork (base) comes first, then wishes by rank. A piece nobody has moved ranks by when it was saved. */
+const rankOf=p=>Number.isFinite(p.rank)?p.rank:(p.at||0),byWant=(a,b)=>(b.base?1:0)-(a.base?1:0)||rankOf(a)-rankOf(b);
+const bigCard=p=>`<article class="piece" data-id="${esc(p.id)}"><div class="frame">${shape(p)}${dotBtn(p)}</div><div><button class="cap" data-open="${esc(p.id)}"><h3>${esc(p.title)}</h3>${p.price?`<p>${esc(p.price)}</p>`:''}</button><button class="live make" data-make="${esc(p.id)}">Make this happen</button><button class="live" data-live="${esc(p.id)}">I've lived this</button></div></article>`;
+let filter='all',sample=null,lastIdea=null,seen=[];
+try{const x=JSON.parse(localStorage.getItem('someday.idea')||'{}');lastIdea=x.last?.title?x.last:null;seen=Array.isArray(x.seen)?x.seen:[]}catch{}
+const keepIdea=()=>{try{localStorage.setItem('someday.idea',JSON.stringify({last:lastIdea,seen}))}catch{}};
+function drawList(){
+  const all=saved(),done=all.filter(p=>p.done),todo=all.filter(p=>!p.done).sort(byWant),firsts=todo.filter(p=>p.base),wants=todo.filter(p=>!p.base);
+  const show=filter==='todo'?wants:filter==='done'?done:[...wants,...done];
+  const first=todo[0]?.step?todo[0]:todo.find(p=>p.step);
+  $('#list').innerHTML=`<div class="wrap"><div class="head"><h2>${S.me?.name?`<bdi>${esc(S.me.name)}</bdi>'s list`:'My list'}</h2>${all.length?`<p>${todo.length} still to live, ${done.length} lived.</p><div class="bar2"><div class="seg">${[['all','Everything'],['todo','To live'],['done','Lived']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}</div>${todo.length>1?'<button class="arr" id="arrange"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V4M2.500 7.500L6 4L9.500 7.500M14 4V16M10.500 12.500L14 16L17.500 12.500"/></svg>Arrange</button>':''}</div><div class="new" id="newrow" ${sample?'':'hidden'}><button class="btn" id="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500Q13.200 10.800 22.500 12Q13.200 13.200 12 22.500Q10.800 13.200 1.500 12Q10.800 10.800 12 1.500Z" fill="var(--red)"/></svg>Surprise me with something new</button>${lastIdea?`<button class="last" id="lastidea">See the last one: ${esc(lastIdea.title)}</button>`:''}</div>`:''}</div>
+  ${!all.length?`<div class="hang" style="display:block"><div class="empty"><svg viewBox="0 0 260 250" aria-hidden="true"><path d="M130 0V40M130 40L50 92M130 40L210 92" stroke="var(--ink)" stroke-width="2" fill="none"/><rect x="38" y="90" width="184" height="150" rx="6" fill="#7a2c4b"/><rect x="38" y="90" width="184" height="14" fill="#a44867"/><rect x="58" y="112" width="144" height="110" fill="#fff"/><path d="M58 112H86L58 160Z" fill="#e7def0"/><circle cx="130" cy="167" r="24" fill="#e5202b"/><circle cx="123" cy="159" r="7" fill="#ff8a83"/></svg><h3>Nothing hung yet</h3><p>Put a red dot on anything in the boutique and it hangs here, waiting for you.</p><button class="btn" data-v="browse">Browse the rooms</button></div></div>`
+  :`${firsts.length&&filter!=='done'?`<div class="sec"><h3>Do these first</h3><p>They take real planning, and they make the rest easier.</p></div><div class="firsts">${firsts.map(bigCard).join('')}</div>${show.length?'<div class="sec"><h3>What I want most</h3><p>In order. Tap Arrange to change it.</p></div>':''}`:''}${show.length||!firsts.length||filter==='done'?'':'<!--'}<div class="hang">${show.map(p=>card(p,1)).join('')||`<p style="padding:40px 0;grid-column:1/-1">${filter==='done'?'Nothing lived yet. When you do one, tap "I\'ve lived this" to stamp it.':'You\'ve lived everything here. Go and find some more.'}</p>`}</div>${show.length||!firsts.length||filter==='done'?'':'-->'}`}
+  ${todo.length?`<section class="slip"><h3>Someday</h3><p>${esc(nice(today()))}</p><button class="who" id="who">${S.me?.name?`Issued to <bdi>${esc(S.me.name)}</bdi>${age()==null?'':`, aged ${age()}`}`:'Put your name on this'}</button><dl>${todo.map(p=>`<div><dt>${esc(p.title)}</dt><dd>${esc(p.price||'To be decided')}</dd></div>`).join('')}</dl>${first?`<p class="go"><b>Start here.</b> ${esc(first.step)}</p>`:''}<button class="btn" id="copy">Copy my receipt</button></section>`:''}<p class="safe">Your list is saved only in this browser. <button id="backup">Save a backup file</button> <button id="restore">Load a backup file</button></p></div>`}
+const count=()=>{$('#count').textContent=saved().length};
+function refresh(){count();drawList();$$('[data-dot]').forEach(b=>b.setAttribute('aria-pressed',!!S.items[b.dataset.dot]));parcelText();if($('#piece').open&&cur)acts()}
+
+/* ---------- toast, dot, confetti ---------- */
+let tt;const host=()=>$('dialog[open]')||document.body;
+function toast(msg,label,fn){$('.toast')?.remove();const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.append(msg);if(fn){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{fn();e.remove()};e.append(b)}host().append(e);clearTimeout(tt);tt=setTimeout(()=>e.remove(),fn?5000:2600)}
+function toggle(id,btn){
+  const old=S.items[id];
+  if(old){const p=get(id);delete S.items[id];touch(id);refresh();toast('Taken off your list','Undo',()=>{S.items[id]=old;touch(id);refresh()});return}
+  S.items[id]={at:Date.now(),when2:'someday',done:''};touch(id);navigator.vibrate?.(14);
+  if(btn){btn.classList.remove('press');btn.offsetWidth;btn.classList.add('press');btn.querySelector('i')?.remove();btn.append(document.createElement('i'));setTimeout(()=>{btn.classList.remove('press');btn.querySelector('i')?.remove()},620);
+    const f=btn.closest('.frame');if(f){f.classList.remove('hit');f.offsetWidth;f.classList.add('hit');setTimeout(()=>f.classList.remove('hit'),520)}}
+  const land=()=>{refresh();const c=$('#count');c.classList.remove('bump');c.offsetWidth;c.classList.add('bump')};
+  $$('[data-dot]').forEach(b=>b.dataset.dot===id&&b.setAttribute('aria-pressed',true));
+  if(btn&&!calm()&&!$('dialog[open]')){const a=btn.getBoundingClientRect(),z=$('#count').getBoundingClientRect(),e=document.createElement('div');e.className='fly';document.body.append(e);
+    const x1=a.x+a.width/2,y1=a.y+a.height/2,x2=z.x+z.width/2,y2=z.y+z.height/2;
+    const an=e.animate(Array.from({length:13},(_,i)=>{const t=i/12,u=1-t,cy=Math.min(y1,y2)-110;return{transform:`translate(${x1*u*u+2*u*t*(x1*.6+x2*.4)+x2*t*t}px,${y1*u*u+2*u*t*cy+y2*t*t}px) scale(${1-.35*t})`}}),{duration:640,delay:240,easing:'cubic-bezier(.45,0,.6,1)',fill:'both'});an.onfinish=()=>{e.remove();land()}}
+  else land();
+}
+function confetti(x,y){if(calm())return;const cs=['#e5202b','#ffd23f','#a9cdf0','#a3d3b0','#cfb9f2','#fff','#ff9d84'];for(let i=0;i<46;i++){const e=document.createElement('div');e.className='conf';const s=7+Math.random()*13;e.style.cssText=`width:${s}px;height:${s}px;left:${x}px;top:${y}px;background:${cs[i%7]}`;host().append(e);const a=Math.random()*6.28,r=70+Math.random()*190,dx=Math.cos(a)*r,dy=Math.sin(a)*r-90;e.animate([{transform:'scale(.2)'},{transform:`translate(${dx}px,${dy}px)`,offset:.45,easing:'ease-in'},{transform:`translate(${dx*1.25}px,${dy+430}px) scale(.7)`,opacity:0}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>e.remove()}}
+/* Lived: photograph the real card, then let it go one grain at a time.
+   The sharp picture stays put; a wave from your finger lifts each grain out of it. */
+const OUT={away:(w,h)=>[w/2,w/2,6,6],wild:()=>[6],table:w=>[w/2],brave:()=>[6,120,6,6],made:()=>[4,34,34,4],own:()=>[40]};
+async function snap(el,room){
+  const art=el.matches('.shape')?el:el.querySelector('.shape'),box=el.getBoundingClientRect(),a=art.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);
+  const c=document.createElement('canvas');c.width=Math.ceil(box.width*k);c.height=Math.ceil(box.height*k);const x=c.getContext('2d',{willReadFrequently:true});x.scale(k,k);x.translate(-box.x,-box.y);
+  const g=art.querySelector('svg').cloneNode(true);g.setAttribute('width',Math.ceil(a.width*k));g.setAttribute('height',Math.ceil(a.height*k));
+  const im=new Image;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g));await im.decode();
+  x.save();x.beginPath();if(el===art)x.rect(a.x,a.y,a.width,a.height);else if(room==='close'){x.moveTo(a.x,a.y+a.height*.17);x.lineTo(a.x+a.width/2,a.y);x.lineTo(a.right,a.y+a.height*.17);x.lineTo(a.right,a.bottom);x.lineTo(a.x,a.bottom)}else x.roundRect(a.x,a.y,a.width,a.height,OUT[room](a.width,a.height));x.clip();x.drawImage(im,a.x,a.y,a.width,a.height);x.restore();
+  if(el!==art){
+    const d=el.querySelector('.dot').getBoundingClientRect(),disc=(r,f)=>{x.fillStyle=f;x.beginPath();x.arc(d.x+d.width/2,d.y+d.height/2,r,0,7);x.fill()};disc(d.width/2,'#fff');disc(d.width*.375,'#e5202b');
+    for(const b of el.querySelectorAll('.live')){const q=b.getBoundingClientRect(),st=getComputedStyle(b);x.beginPath();x.roundRect(q.x+1,q.y+1,q.width-2,q.height-2,21);if(b.matches('.make')){x.fillStyle=st.backgroundColor;x.fill()}else{x.strokeStyle=st.color;x.lineWidth=1.5;x.stroke()}}
+    const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),rg=document.createRange();x.textBaseline='middle';
+    while(tw.nextNode()){const t=tw.currentNode;if(t.parentElement.closest('svg'))continue;const st=getComputedStyle(t.parentElement);x.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;x.fillStyle=st.color;for(const m of t.data.matchAll(/\S+/g)){rg.setStart(t,m.index);rg.setEnd(t,m.index+m[0].length);const q=rg.getBoundingClientRect();x.fillText(m[0],q.x,q.y+q.height/2)}}
+  }
+  return{c,x,k,box}}
+function burst({c,x:src,k,box},ox,oy){
+  const v=document.createElement('canvas'),K=Math.min(devicePixelRatio||1,2),VW=innerWidth,VH=innerHeight;v.className='dust';v.width=VW*K;v.height=VH*K;host().append(v);const x=v.getContext('2d');x.setTransform(K,0,0,K,0,0);
+  const cell=Math.max(3,Math.sqrt(box.width*box.height/(box.width*box.height>9e4?6500:3200))),px=src.getImageData(0,0,c.width,c.height).data,P=[],far=Math.hypot(Math.max(ox-box.x,box.right-ox),Math.max(oy-box.y,box.bottom-oy));
+  for(let gy=0;gy<box.height;gy+=cell)for(let gx=0;gx<box.width;gx+=cell){
+    // the strongest pixel of five, so thin strokes and letters leave grains too
+    let bi=-1,ba=60;for(const[u,w]of[[.5,.5],[.2,.2],[.8,.2],[.2,.8],[.8,.8]]){const i=(Math.min(c.height-1,(gy+cell*w)*k|0)*c.width+Math.min(c.width-1,(gx+cell*u)*k|0))*4;if(px[i+3]>ba){ba=px[i+3];bi=i}}
+    const X=box.x+gx+cell/2,Y=box.y+gy+cell/2,dx=X-ox,dy=Y-oy,D=Math.hypot(dx,dy)||1,sp=90+Math.random()**2*430,j=(Math.random()-.5)*1.5,an=Math.atan2(dy,dx)+j;
+    P.push({gx,gy,x:X,y:Y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-70-Math.random()*90,t0:D/far*.42+Math.random()*.09,life:.75+Math.random()**1.6*1.35,s:cell*(.45+Math.random()*.55),f:`rgb(${px[bi]},${px[bi+1]},${px[bi+2]})`,p:Math.random()*6.28,off:0,no:bi<0})}
+  let last=0,T=0;
+  const step=now=>{const dt=last?Math.min(.034,(now-last)/1000):0;last=now;T+=dt;let alive=0;x.clearRect(0,0,VW,VH);
+    for(const p of P)if(!p.off&&T>=p.t0){p.off=1;src.clearRect(box.x+p.gx-.3,box.y+p.gy-.3,cell+.6,cell+.6)}
+    if(T<.56)x.drawImage(c,box.x,box.y,c.width/k,c.height/k);
+    const drag=Math.exp(-2.5*dt);
+    for(const p of P){const t=(T-p.t0)/p.life;if(t<0){alive=1;continue}if(t>=1||p.no)continue;alive=1;
+      p.vx=p.vx*drag+Math.sin(p.y*.021+T*2.1+p.p*.4)*95*dt;p.vy=p.vy*drag+(Math.cos(p.x*.019+T*1.7)*70-34)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      const e=1-t,z=p.s*(.25+.75*e);x.globalAlpha=t<.45?1:e/.55*(.75+.25*Math.sin(p.p+T*13));x.fillStyle=p.f;x.fillRect(p.x-z/2,p.y-z/2,z,z)}
+    x.globalAlpha=1;if(alive)requestAnimationFrame(step);else v.remove()};
+  requestAnimationFrame(step);return P.length}
+function rehang(id){ // redraw the list and let the other pieces slide into the gap
+  const was=new Map($$('#list .piece').map(e=>[e.dataset.id,e.getBoundingClientRect()]));refresh();
+  for(const e of $$('#list .piece')){const a=was.get(e.dataset.id),b=e.getBoundingClientRect();if(e.dataset.id===id){e.animate([{opacity:0},{opacity:1}],{duration:500,delay:200,fill:'backwards'});e.querySelector('.stamp')?.classList.add('new');continue}
+    if(a&&(Math.abs(a.x-b.x)>1||Math.abs(a.y-b.y)>1))e.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.3,1.25,.5,1)'})}}
+async function live(id,btn,ev){const it=S.items[id];if(!it||it.done)return;it.done=today();touch(id);
+  const inD=D.open,el=inD?D.querySelector('.shape'):btn.closest('.piece'),b=btn.getBoundingClientRect(),n=age();
+  const say=()=>toast(n==null?'Lived. Well done.':`Lived, aged ${n}. Well done.`,'Undo',()=>{if(S.items[id]){S.items[id].done='';touch(id);refresh();if(D.open&&cur===id)D.querySelector('.stamp')?.remove()}});
+  const settle=()=>{if(!inD){rehang(id);return}refresh();if(!D.open||cur!==id)return;el.classList.remove('gone');if(it.done){el.insertAdjacentHTML('beforeend',stamp(it));el.querySelector('.stamp').classList.add('new');if(!calm())el.querySelector('svg').animate([{opacity:0},{opacity:1}],{duration:600})}};
+  if(calm()){settle();say();return}
+  for(const x of el.querySelectorAll('button'))x.disabled=true;btn.disabled=true;
+  try{if(inD&&D.scrollTop>40){D.scrollTo({top:0,behavior:'smooth'});await new Promise(r=>setTimeout(r,380))}
+    const shot=await snap(el,get(id).room);
+    await el.animate([{transform:'none'},{transform:'scale(.955)'},{transform:'scale(1.012)'},{transform:'none'}],{duration:190,easing:'ease-out'}).finished;
+    const r=el.getBoundingClientRect(),dx=r.x-shot.box.x,dy=r.y-shot.box.y;if(dx||dy){shot.x.translate(-dx,-dy);shot.box=r}
+    const a=inD?r:null;burst(shot,a?a.x+a.width/2:ev?.clientX||b.x+b.width/2,a?a.y+a.height*.6:ev?.clientY||b.y+b.height/2);el.classList.add('gone');navigator.vibrate?.([12,30,8,24,6,20,4]);
+    setTimeout(()=>{settle();say()},inD?1250:820)
+  }catch(e){console.warn('Burst skipped',e);confetti(b.x+b.width/2,b.y);settle();say()}}
+
+/* ---------- piece sheet ---------- */
+let cur=null,from=null;const D=$('#piece');
+const acts=()=>{const it=S.items[cur],a=D.querySelector('.acts');if(!get(cur)){D.close();return}
+  a.innerHTML=it?`${it.done?`<p><b>Lived ${esc(nice(it.done))}.</b></p>`:`<div class="seg" role="group" aria-label="When">${Object.entries(WHEN).map(([k,t])=>`<button data-when="${k}" aria-pressed="${it.when2===k}">${t}</button>`).join('')}</div><button class="btn" data-live="${esc(cur)}">I've lived this</button>`}<button class="btn line" data-off="${esc(cur)}">Take off my list</button>`:`<button class="btn" data-add="${esc(cur)}"><span class="d"></span>Put it on my list</button>`};
+function vt(fn){if(!document.startViewTransition||calm()){fn();return}root.classList.add('vt');const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.finally(()=>root.classList.remove('vt'))}
+function open(id,src){
+  const p=get(id);if(!p)return;cur=id;from=src||null;D.style.setProperty('--wall',`var(--${p.room})`);
+  const html=`<button class="x" aria-label="Close"></button><div class="g"><div class="shape">${ART.svg(p.art||p.id)}${S.items[id]?.done?stamp(S.items[id]):''}</div><div class="say"><h2>${esc(p.title)}</h2>${p.price?`<p class="tag">${esc(p.price)}</p>`:''}${p.custom&&!p.blurb?'<p class="blurb">Commissioned by you. The only one of its kind.</p><div style="height:22px"></div>':`<p class="blurb">${esc(p.blurb)}</p><dl><div><dt>Where</dt><dd>${esc(p.place)}</dd></div><div><dt>When</dt><dd>${esc(p.when)}</dd></div><div class="step"><dt>First small step</dt><dd>${esc(p.step)}</dd></div>${p.why?`<div class="step"><dt>Why Claude picked it</dt><dd>${esc(p.why)}</dd></div>`:''}</dl>`}<div class="acts"></div></div></div>`;
+  if($('#desk').open){$('#desk').close();src=null}
+  if(src)src.style.viewTransitionName='piece';
+  const go=()=>{if(src)src.style.viewTransitionName='';D.innerHTML=html;D.querySelector('.shape').style.viewTransitionName=src?'piece':'';acts();D.showModal();D.scrollTop=0;D.querySelector('.x').focus({preventScroll:true})};
+  src?vt(go):go();
+}
+function shut(){const s=from?.isConnected&&from.offsetParent?from:null;if(!s){D.close();return}vt(()=>{D.querySelector('.shape').style.viewTransitionName='';s.style.viewTransitionName='piece';D.close();setTimeout(()=>s.style.viewTransitionName='',600)})}
+D.addEventListener('cancel',e=>{e.preventDefault();shut()});
+for(const d of[D,$('#desk'),$('#plan'),$('#idea')]){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d===D?shut():d.close()});
+  let y0=null,dy=0;d.addEventListener('touchstart',e=>{y0=d.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+  d.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0&&d.scrollTop<=0){d.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()}else d.style.transform=''},{passive:false});
+  d.addEventListener('touchend',()=>{if(y0==null)return;if(dy>120){d.close();d.style.transform=''}else if(dy>0){d.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:250,easing:'ease-out'});d.style.transform=''}y0=null})}
+
+/* ---------- arrange: drag a row, use the arrow keys on its handle, or send it to the top ---------- */
+const Z=$('#sort');
+function arrange(){const t=saved().filter(p=>!p.done).sort(byWant),row=p=>`<li data-id="${esc(p.id)}"><span class="shape">${ART.svg(p.art||p.id)}</span><b>${esc(p.title)}</b><button class="up" aria-label="Move ${esc(p.title)} to the top">Top</button><button class="grip" aria-label="Move ${esc(p.title)}. Use the up and down arrow keys"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M3 7H19M3 12H19M3 17H19"/></svg></button></li>`;
+  Z.innerHTML=`${xb}<div class="top"><h2 id="sorth">Arrange my list</h2><p>Drag by the handle. Your most wanted goes highest.</p></div><ul><li class="h">Do these first<small>Drag a wish up here if it opens the door to others.</small></li>${t.filter(p=>p.base).map(row).join('')}<li class="h" id="mid">What I want most</li>${t.filter(p=>!p.base).map(row).join('')}</ul><div class="foot"><button class="btn" data-shut="1">Done</button></div>`;Z.showModal()}
+const slide=(ul,skip,fn)=>{const m=new Map([...ul.children].map(e=>[e,e.offsetTop]));fn();if(calm())return;for(const[e,y]of m){const d=y-e.offsetTop;if(d&&e!==skip)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})}};
+function settleRow(li){const it=S.items[li.dataset.id];if(!it)return;const mid=$('#mid'),base=!!(li.compareDocumentPosition(mid)&4),near=e=>e?.dataset.id&&S.items[e.dataset.id]?rankOf(S.items[e.dataset.id]):null,a=near(li.previousElementSibling),b=near(li.nextElementSibling);
+  const rank=a==null&&b==null?rankOf(it):a==null?b-1e6:b==null?a+1e6:(a+b)/2;if(it.base===base&&it.rank===rank)return;it.base=base;it.rank=rank;touch(li.dataset.id)}
+Z.addEventListener('click',e=>{if(e.target===Z||e.target.closest('.x')){Z.close();return}const u=e.target.closest('.up');if(!u)return;const li=u.closest('li'),ul=li.parentNode,mid=$('#mid'),head=li.compareDocumentPosition(mid)&4?ul.firstElementChild:mid;slide(ul,null,()=>head.after(li));settleRow(li);navigator.vibrate?.(10);u.focus({preventScroll:true})});
+Z.addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const li=g.closest('li'),ul=li.parentNode,o=e.key==='ArrowUp'?li.previousElementSibling:li.nextElementSibling;if(!o||o===ul.firstElementChild)return;slide(ul,null,()=>e.key==='ArrowUp'?o.before(li):o.after(li));settleRow(li);g.focus();li.scrollIntoView({block:'nearest'})});
+Z.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;const li=g.closest('li'),ul=li.parentNode;g.setPointerCapture(e.pointerId);li.classList.add('lift');navigator.vibrate?.(8);
+  let y=e.clientY,run=1;const grab=y-li.getBoundingClientRect().top;
+  // neighbours move around the held row: taking the row itself out of the page would drop the pointer
+  const place=()=>{if(!run)return;const u=ul.getBoundingClientRect(),edge=64;if(y<u.top+edge)ul.scrollTop-=(u.top+edge-y)/6;else if(y>u.bottom-edge)ul.scrollTop+=(y-u.bottom+edge)/6;
+    const top=y-grab-u.top+ul.scrollTop,c=top+li.offsetHeight/2;let p=li.previousElementSibling,n=li.nextElementSibling;
+    if(p&&p!==ul.firstElementChild&&c<p.offsetTop+p.offsetHeight/2)slide(ul,li,()=>li.after(p));else if(n&&c>n.offsetTop+n.offsetHeight/2)slide(ul,li,()=>li.before(n));
+    li.style.transform=`translateY(${top-li.offsetTop}px) scale(1.02)`;requestAnimationFrame(place)};
+  const mv=v=>{y=v.clientY},end=()=>{if(!run)return;run=0;g.removeEventListener('pointermove',mv);const t=li.style.transform;li.style.transform='';li.classList.remove('lift');if(!calm())li.animate([{transform:t},{transform:'none'}],{duration:220,easing:'ease-out'});settleRow(li);navigator.vibrate?.(8)};
+  g.addEventListener('pointermove',mv);for(const k of['pointerup','pointercancel','lostpointercapture'])g.addEventListener(k,end,{once:true});requestAnimationFrame(place)});
+Z.addEventListener('close',()=>rehang(''));
+
+/* ---------- make this happen: a prompt for a new Claude chat ---------- */
+const TIME={soon:'soon, ideally within the next year',decade:'within this decade',someday:'someday, with no fixed date yet'};
+const promptFor=id=>{const p=get(id),it=S.items[id]||{},note=(it.note||'').trim(),out=[`I want to make this happen: ${p.title}`,''];
+  if(p.blurb)out.push(`Description: ${p.blurb}`);
+  if(note)out.push(`${p.blurb?'In my own words':'Description'}: ${note}`);
+  if(p.place)out.push(`Where: ${p.place}`,`When it's possible: ${p.when}`);
+  const rest=saved().filter(q=>!q.done&&q.id!==id).sort(byWant);
+  if(it.base&&rest.length)out.push(`Why it comes first: it is groundwork for the rest of my list. The wishes it should make easier include: ${rest.filter(q=>!q.base).slice(0,6).map(q=>q.title).join('; ')||rest[0].title}.`);
+  out.push(`When I'd like to do it: ${TIME[it.when2]||TIME.someday}`,'',
+  'Please help me research this and turn it into a plan I can follow. First ask me the few questions that would change your advice, such as where I live, my budget, my dates and my experience. Then research current information and cover:','',
+  '1. What it really involves, and the best options for me','2. Realistic costs, and where I can save','3. The best time to do it, and how far ahead to book or start','4. Anything I need first: documents, training, fitness, equipment or safety','5. A step-by-step timeline, starting with one thing I can do this week','',
+  'Link your sources, and tell me what I should double-check before I spend money.');
+  return out.join('\n')};
+let noteT=0;
+function plan(id){const p=get(id),d=$('#plan');if(!p)return;d.style.setProperty('--wall',`var(--${p.room})`);
+  d.innerHTML=`<button class="x" aria-label="Close"></button><div class="in"><div><h2 id="planh">${esc(p.title)}</h2><p>Copy this into a new Claude chat to start planning.</p></div><label for="note">In your own words (optional)<textarea id="note" maxlength="600" placeholder="Who it's with, why it matters, what would make it perfect"></textarea></label><pre id="ptxt" tabindex="0" aria-label="Your prompt"></pre><div class="foot"><button class="btn" id="copyp">Copy prompt</button></div></div>`;
+  const n=$('#note'),t=$('#ptxt');n.value=S.items[id]?.note||'';t.textContent=promptFor(id);
+  n.oninput=()=>{if(!S.items[id])return;S.items[id].note=n.value;t.textContent=promptFor(id);if(!S.dirty.includes(id))S.dirty.push(id);keep();clearTimeout(noteT);noteT=setTimeout(flush,700)};
+  $('#copyp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied. Paste it into a new chat';navigator.vibrate?.(12)}catch{const g=getSelection();g.removeAllRanges();const q=document.createRange();q.selectNodeContents(t);g.addRange(q);t.focus();b.textContent='Selected. Now copy it by hand'}setTimeout(()=>{if(b.isConnected)b.textContent='Copy prompt'},2600)};
+  d.showModal();d.scrollTop=0;d.querySelector('.x').focus({preventScroll:true})}
+
+/* ---------- something new: Claude reads the list and suggests one piece ---------- */
+const SCENES={aurora:'glass igloo under northern lights',balloons:'hot-air balloons at sunrise',lanterns:'paper lanterns in a night sky',desert:'tent in the dunes under stars',train:'window seat on a train, mountains outside',glow:'kayak on glowing water at night',sakura:'person under a blossoming tree',whale:'whale tail at sunset',sequoia:'tiny person beside a giant tree',eclipse:'eclipse over ancient columns by a river',pasta:'fresh pasta on a board',sushi:'sushi on a wooden counter',bread:'round loaf of bread',olives:'bowl of olives and branches',longtable:'long outdoor dinner table, string lights',skydive:'parachute over fields',scuba:'diver with a turtle',marathon:'runner crossing a finish line',summit:'person with a flag on a peak',stage:'person at a microphone on a stage',book:'typewriter with a first page',bowl:'hands shaping a clay bowl',piano:'grand piano by a moonlit window',language:'sleeping moon with words in clouds',cabin:'cabin by a lake',parents:'family car on a country road',letters:'sealed letters',dance:'couple dancing in a lit window',twosuns:'two people on a bench at sunrise and sunset',hammock:'hammock on a beach with a book',lighthouse:'lighthouse at night',rocket:'rocket launch',treehouse:'lit treehouse in a forest',jar:'savings jar with a plant growing from it'};
+(async()=>{try{sample=await window.claude?.use?.('sample')||null}catch{}if(sample&&view==='list')drawList()})();
+const cut=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+const cleanPats=a=>(Array.isArray(a)?a:[]).map(x=>({says:cut(x?.says,260),ids:(Array.isArray(x?.ids)?x.ids:[]).filter(i=>S.items[i]&&get(i)).slice(0,3)})).filter(x=>x.says).slice(0,4);
+const pats=a=>a.map(x=>`<li><span class="ev">${x.ids.map(i=>`<span class="shape">${ART.svg(get(i).art||i)}</span>`).join('')}</span><span>${esc(x.says)}</span></li>`).join('');
+const ideaPrompt=()=>`You are the buyer for Someday, a boutique of life experiences. A customer has saved the pieces below to their bucket list. Suggest ONE experience they probably haven't considered.
+
+Their saved pieces, as JSON, most wanted first:
+${JSON.stringify(saved().sort(byWant).slice(0,60).map(p=>({id:p.id,title:p.title,...(p.place?{place:p.place}:{}),...(p.blurb?{about:p.blurb}:{}),...(p.price?{costs_them:p.price}:{}),...(p.note?{their_own_words:p.note}:{}),...(p.base&&!p.done?{priority:'groundwork, to do first'}:{}),timing:p.done?'already lived':WHEN[p.when2]||'Someday'})))}
+
+How to choose:
+- Look underneath the topics. What do the choices share: solitude or company, awe or craft, effort or stillness, senses, time of day, how much control they give up? Their own words count most.
+- Pick something specific and real that a person could actually do. It should fit those patterns but come from a direction the list doesn't already cover. Avoid the famous bucket-list cliches and near copies of saved pieces.
+- Do not suggest any of these: ${[...DATA.map(p=>p.title),...seen.slice(-25)].join('; ')}.
+- Be honest. If the list is short or mixed, say the pattern is a guess. Don't flatter, don't diagnose the person, and don't state anything about their life that isn't in the data. Name only places, events and seasons you are confident are real.
+- Plain, warm, concrete English. No exclamation marks, no emoji.
+
+Reply with only this JSON object, keys in this order:
+{"patterns":[{"says":"one sentence to the customer about a pattern you see","ids":["1 to 3 ids of saved pieces that show it"]}],"title":"starts with a verb, under 60 characters","place":"short","when":"best time, short","price":"what it costs in effort or nerve, not money, under 45 characters","blurb":"two or three sentences on what it is and feels like","step":"one small first step they could take this week","why":"two sentences, to the customer, on how this follows from the patterns","stretch":"one sentence on what is new or uncomfortable about it for them","art":"key of the closest picture"}
+Give 2 or 3 patterns.
+Pictures: ${Object.entries(SCENES).map(([k,v])=>k+' = '+v).join('; ')}.`;
+const I=$('#idea');let ctl=null;
+const xb='<button class="x" aria-label="Close"></button>';
+async function fresh(){
+  const list=saved();if(list.length<2){toast('Save at least two pieces first, so there\'s a pattern to find.');return}
+  ctl?.abort();const me=ctl=new AbortController;
+  I.innerHTML=`${xb}<div class="in"><div role="status"><h2>Reading your list</h2><p>Claude is looking at your ${list.length} pieces, including your timing and your own words. This can take up to a minute.</p></div><div class="fan" aria-hidden="true">${list.slice(-5).map((p,i)=>`<span class="shape" style="--i:${i}">${ART.svg(p.art||p.id)}</span>`).join('')}</div><div id="livep" hidden><h3>What your list says</h3><ul class="pats"></ul></div><div class="foot"><button class="btn line" id="stop">Stop</button></div></div>`;
+  if(!I.open)I.showModal();I.scrollTop=0;$('#stop').onclick=()=>I.close();
+  let shown=0;
+  try{
+    const v=await sample.json(ideaPrompt(),{cache:false,signal:me.signal,onText:({text})=>{if(me!==ctl)return;
+      const found=[];for(const m of text.match(/\{[^{}]*"says"[^{}]*\}/g)||[])try{found.push(JSON.parse(m))}catch{}
+      const ok=cleanPats(found);if(ok.length>shown&&$('#livep')){$('#livep').hidden=false;I.querySelector('.pats').insertAdjacentHTML('beforeend',pats(ok.slice(shown)));shown=ok.length}}});
+    if(me!==ctl||me.signal.aborted)return;
+    const idea={title:cut(v?.title,90),place:cut(v?.place,80),when:cut(v?.when,80),price:cut(v?.price,70),blurb:cut(v?.blurb,600),step:cut(v?.step,300),why:cut(v?.why,500),stretch:cut(v?.stretch,300),art:Object.hasOwn(SCENES,v?.art)?v.art:'twosuns',patterns:cleanPats(v?.patterns)};
+    if(!idea.title||!idea.blurb)throw{code:'invalid_json'};
+    lastIdea=idea;seen=[...seen,idea.title].slice(-40);keepIdea();drawList();showIdea()
+  }catch(e){
+    if(me!==ctl||e?.code==='cancelled')return;
+    const c=e?.code,off=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c);
+    if(off){sample=null;drawList()}
+    const msg=c==='not_granted'?'Claude needs your permission to read this list. Reload the page if you want to be asked again.':off?'Claude isn\'t available for this account here.':c==='rate_limited'?(e.reason==='usage_limit'?'You\'ve reached your Claude usage limit. Try again once it resets.':'Too many requests just now. Wait a minute, then try again.'):c==='session_expired'?'Sign in to Claude again, then try once more.':c==='refused'?'Claude declined to answer for this list. Changing your saved pieces or notes may help.':c==='invalid_json'||c==='empty_completion'?'The answer came back incomplete. Try again.':'The connection to Claude dropped. Try again.';
+    if(!e?.code)console.error(e);
+    I.innerHTML=`${xb}<div class="in"><div role="alert"><h2>No suggestion this time</h2><p>${msg}</p></div><div class="foot">${off?'':'<button class="btn" data-fresh="1">Try again</button>'}<button class="btn line" data-shut="1">Close</button></div></div>`}
+}
+function showIdea(){const p=lastIdea;if(!p)return;const on=Object.values(S.items).some(x=>x.c?.title===p.title);
+  I.innerHTML=`${xb}<div class="in"><div class="got"><span class="shape s-own">${ART.svg(p.art)}</span><div><h2>${esc(p.title)}</h2><p class="facts">${esc([p.place,p.when].filter(Boolean).join('. '))}</p>${p.price?`<p class="tag">${esc(p.price)}</p>`:''}<p>${esc(p.blurb)}</p></div></div>
+  ${p.patterns.length?`<div><h3>What your list says</h3><ul class="pats">${pats(cleanPats(p.patterns))}</ul></div>`:''}
+  ${p.why?`<div><h3>Why this one</h3><p>${esc(p.why)}</p></div>`:''}${p.stretch?`<div><h3>Where it stretches you</h3><p>${esc(p.stretch)}</p></div>`:''}${p.step?`<div><h3>First small step</h3><p>${esc(p.step)}</p></div>`:''}
+  <div><p>Claude wrote this without looking anything up. Check places and dates before you plan around them.</p></div>
+  <div class="foot">${on?'<button class="btn" data-shut="1">It\'s on your list</button>':'<button class="btn" id="hangit"><span class="d"></span>Put it on my list</button>'}${sample?'<button class="btn line" data-fresh="1">Try another</button>':''}</div></div>`;
+  if(!I.open)I.showModal();I.scrollTop=0;
+  const h=$('#hangit');if(h)h.onclick=()=>{const id='own-'+Date.now().toString(36),{title,price,art,place,when,blurb,step,why}=p;S.items[id]={at:Date.now(),when2:'someday',done:'',c:{title,price,art,place,when,blurb,step,why}};touch(id);navigator.vibrate?.(14);const r=h.getBoundingClientRect();confettiDot(r);filter='all';refresh();
+    setTimeout(()=>{I.close();const n=$(`#list [data-id="${id}"]`);n?.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});n?.querySelector('.frame').classList.add('hit');toast('Framed and hung')},calm()?0:560)}}
+I.addEventListener('close',()=>{ctl?.abort();ctl=null});
+
+/* ---------- backup file: moves a list between browsers ---------- */
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'someday',items:S.items,opened:S.opened,me:S.me},null,1)],{type:'application/json'}));a.download=`someday-list-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('#bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d?.app!=='someday'||typeof d.items!=='object')throw 0;const old=JSON.stringify(S),date=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'',items={};
+    for(const[id,v]of Object.entries(d.items)){if(!/^[\w-]{1,60}$/.test(id)||!v||typeof v!=='object')continue;const o={at:+v.at||Date.now(),when2:Object.hasOwn(WHEN,v.when2)?v.when2:'someday',done:date(v.done)};
+      if(v.base)o.base=true;if(Number.isFinite(v.rank))o.rank=v.rank;if(v.note)o.note=cut(v.note,600);if(v.c?.title){o.c={};for(const k of['title','price','art','place','when','blurb','step','why'])if(v.c[k])o.c[k]=cut(v.c[k],600)}
+      if(Object.hasOwn(BY,id)||o.c)items[id]=o}
+    S={...S,items:{...S.items,...items},opened:[...new Set([...S.opened,...(Array.isArray(d.opened)?d.opened:[])])].filter(i=>Object.hasOwn(BY,i)),me:d.me?.name?{name:cut(d.me.name,18),born:date(d.me.born),skip:false}:S.me};
+    keep();filter='all';refresh();paintMe();toast(`${Object.keys(items).length} pieces loaded`,'Undo',()=>{S=JSON.parse(old);keep();refresh();paintMe()})
+  }catch{toast("That isn't a Someday backup file.")}};
+
+/* ---------- views ---------- */
+const pos={browse:0,list:0};let view='browse';
+function show(v,push=true){if(v===view)return;pos[view]=scrollY;view=v;const L=v==='list';if(L)drawList();$('#browse').hidden=L;$('#list').hidden=!L;$('#tabs').classList.toggle('l',L);$$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));scrollTo(0,pos[v]);if(push)try{history.replaceState(null,'',L?'#my-list':'#browse')}catch{}}
+addEventListener('hashchange',()=>show(location.hash==='#my-list'?'list':'browse',false));
+const chips=$$('#strip a'),rooms=$$('.room');let on=null,tick=0;
+const spy=()=>{tick=0;if(view!=='browse')return;let k=rooms[0].id;for(const r of rooms)if(r.getBoundingClientRect().top<innerHeight*.4)k=r.id;if(k===on)return;on=k;for(const c of chips){const a=c.getAttribute('href')==='#'+k;a?c.setAttribute('aria-current','true'):c.removeAttribute('aria-current');if(a){const s=c.parentNode;s.scrollTo({left:c.offsetLeft-s.offsetLeft-(s.clientWidth-c.offsetWidth)/2,behavior:'smooth'})}}};
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(spy)},{passive:true});
+
+/* ---------- lights ---------- */
+let pulled=null;try{pulled=localStorage.getItem('someday.night')}catch{}
+const dark=matchMedia('(prefers-color-scheme:dark)');
+const lights=()=>{const n=pulled?pulled==='1':root.dataset.theme?root.dataset.theme==='dark':dark.matches;root.classList.toggle('night',n);if($('#tod'))$('#tod').textContent=n?'tonight':'today'};
+const themeWatch=new MutationObserver(lights);themeWatch.observe(root,{attributes:true,attributeFilter:['data-theme']});dark.addEventListener('change',lights);
+$('#cord').onclick=()=>{const c=$('#cord');c.classList.remove('pull');c.offsetWidth;c.classList.add('pull');pulled=root.classList.contains('night')?'0':'1';try{localStorage.setItem('someday.night',pulled)}catch{}setTimeout(()=>{lights();toast(pulled==='1'?'After hours. You have the place to yourself.':'Lights on. We\'re open.')},170)};
+
+/* ---------- parcel ---------- */
+const left=()=>SECRET.filter(p=>!S.opened.includes(p.id));
+function parcelText(){const n=left().length;$('#ptext').textContent=n?`${['','One parcel','Two parcels','Three parcels'][n]} left. Each holds a piece that isn't on any wall.`:'You\'ve opened every parcel. Tap to look through them again.'}
+let again=0;$('#parcel').onclick=()=>{const b=$('#parcel');if(b.classList.contains('go'))return;const l=left(),p=l.length?l[Math.random()*l.length|0]:SECRET[again++%SECRET.length];b.classList.add('go');navigator.vibrate?.([10,40,10]);
+  setTimeout(()=>{if(l.length){S.opened.push(p.id);touch('meta-parcels')}open(p.id);const r=D.getBoundingClientRect();confetti(r.x+r.width/2,r.y+180);setTimeout(()=>{b.classList.remove('go');parcelText()},500)},calm()?0:950)};
+
+/* ---------- commission ---------- */
+$('#own').onsubmit=e=>{e.preventDefault();const t=$('#otitle').value.trim(),er=$('#oerr');er.hidden=!!t;if(!t){er.textContent='Say what you want to do first, even in three words.';$('#otitle').focus();return}
+  const id='own-'+Date.now().toString(36);S.items[id]={at:Date.now(),when2:'someday',done:'',c:{title:t,price:$('#oprice').value.trim(),art:$('#pick :checked').value}};touch(id);e.target.reset();for(const i of['otitle','oprice'])$('#'+i).dispatchEvent(new Event('input',{bubbles:true}));count();filter='all';show('list');const n=$(`#list [data-id="${id}"]`);n?.scrollIntoView({block:'center'});n?.querySelector('.frame').classList.add('hit');toast('Framed and hung')};
+
+/* ---------- concierge ---------- */
+const ask={t:'1',f:'awe'};let last=null;
+$('#bell').onclick=()=>{$('#pickd').innerHTML='';$('#desk').showModal();$('#desk').scrollTop=0};
+$('#ring').onclick=()=>{const b=$('#bigbell');b.classList.remove('ringing');b.getBoundingClientRect();b.classList.add('ringing');navigator.vibrate?.(12);
+  const m=SHOP.filter(p=>p.t===+ask.t&&p.f.includes(ask.f)),fresh=m.filter(p=>p.id!==last&&!S.items[p.id]),pool=fresh.length?fresh:m.filter(p=>p.id!==last).length?m.filter(p=>p.id!==last):m,p=pool[Math.random()*pool.length|0];last=p.id;
+  setTimeout(()=>{$('#pickd').innerHTML=`<div class="frame">${shape(p)}${dotBtn(p)}</div><h3>${p.title}</h3><p class="tag">${p.price}</p><br><button class="btn line" data-open="${p.id}">Look closer</button>`;$('#ring').textContent='Ring again';$('#pickd').scrollIntoView({behavior:calm()?'auto':'smooth',block:'center'})},calm()?0:420)};
+
+/* ---------- one click handler for everything drawn from data ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(d.dot)toggle(d.dot,b);
+  else if(d.open)open(d.open,(b.closest('.piece')||b.closest('.win')||b.closest('#pickd'))?.querySelector('.shape'));
+  else if(d.v){show(d.v);if(d.v==='browse'&&b.closest('.empty'))$('#away').scrollIntoView()}
+  else if(d.go){const r=b.closest('.room').querySelector('.row');r.scrollBy({left:d.go*r.clientWidth*.7,behavior:calm()?'auto':'smooth'})}
+  else if(d.f){filter=d.f;drawList();$(`[data-f="${d.f}"]`).focus()}
+  else if(b.id==='arrange')arrange();
+  else if(b.id==='backup')backup();
+  else if(b.id==='restore')$('#bfile').click();
+  else if(b.id==='sign'||b.id==='who')setup();
+  else if(d.make)plan(d.make);
+  else if(b.id==='fresh'||d.fresh)fresh();
+  else if(b.id==='lastidea')showIdea();
+  else if(d.shut)b.closest('dialog').close();
+  else if(d.live)live(d.live,b,e);
+  else if(d.add){toggle(d.add);const r=b.getBoundingClientRect();confettiDot(r);toast('On your list. When shall we say?')}
+  else if(d.off){const id=d.off;const c=get(id)?.custom;if(c)D.close();toggle(id)}
+  else if(d.when){S.items[cur].when2=d.when;touch(cur);refresh();D.querySelector(`[data-when="${d.when}"]`)?.focus()}
+  else if(d.a){const q=b.parentNode;ask[q.dataset.q]=d.a;[...q.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(b.closest('#strip')){e.preventDefault();$(b.getAttribute('href')).scrollIntoView({behavior:calm()?'auto':'smooth'})}
+  else if(b.id==='copy'){const t=saved().filter(p=>!p.done).sort(byWant).map(p=>`${p.title}: ${p.price||'to be decided'}`).join('\n');try{await navigator.clipboard.writeText(`Someday, ${nice(today())}\n\n${t}`);b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}setTimeout(()=>b.isConnected&&(b.textContent='Copy my receipt'),1800)}
+});
+function confettiDot(r){if(calm())return;const e=document.createElement('div');e.className='conf';e.style.cssText=`width:60px;height:60px;left:${r.x+r.width/2-30}px;top:${r.y+r.height/2-30}px;background:var(--red)`;host().append(e);e.animate([{transform:'scale(3)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.4},{transform:'scale(1)',opacity:1,offset:.6},{transform:'scale(.2)',opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>e.remove()}
+document.addEventListener('keydown',e=>{const r=e.target.closest?.('.row');if(r&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();r.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*310,behavior:'smooth'})}});
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline copy unavailable',e)));
+navigator.storage?.persist?.().catch(()=>{});
+lights();paintMe();refresh();if(!window.claude?.use)setTimeout(welcome,500);else setTimeout(welcome,7000);spy();if(location.hash==='#my-list')show('list',false);
+}
+</script>
+</body>
+</html>
