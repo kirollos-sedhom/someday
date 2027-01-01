@@ -17,9 +17,9 @@
 @font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(fonts/instrument-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Instrument Sans';font-weight:600;font-display:swap;src:url(fonts/instrument-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{color-scheme:light;--ink:#1c1440;--ground:#fff;--card:#fff;--red:#e5202b;--red2:#c8141f;--on:#fff;--glass:#ffffffd9;--line:#1c144026;
---away:#a9cdf0;--wild:#a3d3b0;--table:#ffd06b;--brave:#ff9d84;--made:#cfb9f2;--close:#f8b3c8;--own:#8fd8d3;--spring:cubic-bezier(.3,1.7,.5,1)}
+--away:#a9cdf0;--wild:#a3d3b0;--table:#ffd06b;--brave:#ff9d84;--made:#cfb9f2;--close:#f8b3c8;--own:#8fd8d3;--know:#dfe3ff;--spring:cubic-bezier(.3,1.7,.5,1)}
 :root.night{color-scheme:dark;--ink:#fdf1ea;--ground:#120b2b;--card:#241a4a;--red2:#a80f1b;--on:#1c1440;--glass:#241a4ad9;--line:#fdf1ea2e;
---away:#12305c;--wild:#12402f;--table:#573407;--brave:#631b20;--made:#36205f;--close:#5a1739;--own:#0f474a}
+--away:#12305c;--wild:#12402f;--table:#573407;--brave:#631b20;--made:#36205f;--close:#5a1739;--own:#0f474a;--know:#1d1e5a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:74px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;transition:background .5s,color .5s}
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .shape{display:block;overflow:hidden}
 .frame .shape{width:100%;aspect-ratio:4/5;transition:transform .3s}.frame .shape:active{transform:scale(.97)}
 .night .frame::after{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(closest-side,#ffe2a566,#ffe2a500)}.night .piece{z-index:0}
-.s-away{border-radius:999px 999px 6px 6px}.s-wild{border-radius:6px}.s-table{border-radius:50%}.frame .s-table{aspect-ratio:1}.s-brave{border-radius:6px 120px 6px 6px}.s-made{border-radius:4px 34px 34px 4px}.s-close{clip-path:polygon(0 17%,50% 0,100% 17%,100% 100%,0 100%)}.s-own{border-radius:40px}
+.s-away{border-radius:999px 999px 6px 6px}.s-wild{border-radius:6px}.s-table{border-radius:50%}.frame .s-table{aspect-ratio:1}.s-brave{border-radius:6px 120px 6px 6px}.s-made{border-radius:4px 34px 34px 4px}.s-close{clip-path:polygon(0 17%,50% 0,100% 17%,100% 100%,0 100%)}.s-own{border-radius:40px}.s-know{clip-path:polygon(50% 0,100% 22%,100% 78%,50% 100%,0 78%,0 22%)}
 .frame.hit{animation:hit .5s var(--spring)}@keyframes hit{25%{transform:scale(.94) rotate(-1.2deg)}}
 .dot{position:absolute;right:10px;bottom:10px;width:56px;height:56px;border-radius:50%;background:#fff;color:#1c1440;box-shadow:0 5px 14px #1c144047;flex:none}
 .win .dot,.say .dot{position:relative;right:auto;bottom:auto}
@@ -92,6 +92,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .s-table~.dot{right:3%;bottom:3%}
 </style>
 <nav class="strip" id="strip" aria-label="Rooms"><div></div></nav>
+<style>
+.know{background-image:linear-gradient(var(--line) 1px,#0000 1px),linear-gradient(90deg,var(--line) 1px,#0000 1px);background-size:28px 28px;background-position:center top}
+.know .q{display:grid;gap:22px;margin-top:26px}.know .q .frame{width:min(50vw,230px);margin:auto}.know .q .dot{right:4%;bottom:6%}
+.know .ask{background:var(--card);border-radius:26px;padding:24px 22px}.know .ask h3{font-size:clamp(28px,3.8vw,42px);margin:6px 0 12px}.know .ask .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.know .ask .btn{flex:1 1 auto;padding:0 18px}
+.fields{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px calc(-1*max(20px,4vw)) 0;padding:3px max(20px,4vw)}.fields button{flex:none;min-height:46px;padding:0 17px;border-radius:23px;background:var(--card);font-weight:500}.fields [aria-pressed=true]{background:var(--ink);color:var(--on)}
+#kform{margin:22px 0 0;max-width:660px;display:flex;flex-wrap:wrap;gap:10px;align-items:end}#kform label{flex:1 1 260px}#kform input{background:var(--card);border-color:var(--ink);color:var(--ink)}#kform input::placeholder{color:var(--ink);opacity:.65}#kform .err{flex-basis:100%;color:var(--ink);font-weight:600;margin:0}
+@media(min-width:820px){.know .q{grid-template-columns:330px minmax(0,1fr);gap:48px;align-items:center}.know .q .frame{width:330px}.know .ask{padding:34px 36px}.fields{margin-inline:0;padding-inline:0;flex-wrap:wrap}}
+</style>
+<section class="room know" id="know" style="--wall:var(--know)"><div class="wrap"><h2>Worth understanding</h2><p style="margin-top:8px;max-width:34em">A new question waits here every day. It won't send you notifications.</p>
+<div class="q" id="kq" aria-live="polite"></div><div class="fields" id="fields" role="group" aria-label="Choose a subject"></div>
+<form id="kform" novalidate><label for="kown">Or write your own question<input type="text" id="kown" maxlength="110" placeholder="How does my kidney clean my blood?"></label><button class="btn">Put it on my list</button><p class="err" id="kerr" role="alert" hidden></p></form></div></section>
 <div id="rooms"></div>
 
 <style>
@@ -123,7 +134,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;margin-bottom:8px;pa
 <style>
 #list{min-height:100svh;background:var(--close);padding:44px 0 160px;transition:background .5s}
 #list h2{font-size:clamp(42px,6vw,64px)}#list .head p{margin-top:8px}
-.seg{display:inline-flex;margin-top:22px;padding:4px;border-radius:26px;box-shadow:inset 0 0 0 1.5px var(--ink)}.seg button{min-height:44px;padding:0 17px;border-radius:22px;font-weight:500;transition:background .25s,color .25s}.seg [aria-pressed=true]{background:var(--ink);color:var(--on)}
+.seg{display:inline-flex;margin-top:22px;padding:4px;border-radius:26px;box-shadow:inset 0 0 0 1.5px var(--ink)}.seg button{min-height:44px;padding:0 clamp(9px,3vw,17px);border-radius:22px;font-weight:500;transition:background .25s,color .25s}.seg [aria-pressed=true]{background:var(--ink);color:var(--on)}
 .new{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}.new .btn{padding:0 22px 0 18px;display:flex;align-items:center;gap:11px}.new .btn svg{width:22px}.new .last{min-height:44px;text-align:left;text-decoration:underline;text-underline-offset:4px}
 .hang{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42%,230px),1fr));gap:34px clamp(16px,3vw,38px);align-items:start;margin-top:28px;border-top:3px solid var(--ink)}
 .hang .piece:nth-child(even){padding-top:66px}.hang .piece:nth-child(even)::before{height:68px}
@@ -207,6 +218,7 @@ canvas.dust{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-eve
 
 <script src="art.js"></script>
 <script src="firebase-config.js"></script>
+<script src="know.js"></script>
 <script>
 {
 const ROOMS=[
@@ -250,7 +262,7 @@ hammock|close|Disappear for a day without a phone|As far as a hammock|Any day of
 lighthouse|own|Spend a night in a lighthouse|Norway's coast|The stormier the better|Two hundred stairs, twice|Some retired keepers' houses now take guests. Bring soup, a thick jumper and someone who likes weather.|Search for a lighthouse stay you can reach by boat.|2|cosy awe
 rocket|own|Feel a rocket leave the planet|Cape Canaveral, USA|Launch days slip, so stay flexible|A stiff neck|You see the light first. Several seconds later the sound arrives and goes straight through your ribs.|Check the launch schedule, then plan several spare days around one date.|2|awe
 treehouse|own|Build the treehouse you were promised|The best tree you know|One long summer|Admitting you're still seven|A ladder, a lantern and a strict password policy. Adults are allowed in if they bring biscuits.|Find the tree. Sit under it and draw something badly.|3|proud cosy`.split('\n').map(l=>{const [id,room,title,place,when,price,blurb,step,t,f]=l.split('|');return{id,room,title,place,when,price,blurb,step,t:+t,f:f.split(' ')}});
-const BY=Object.fromEntries(DATA.map(p=>[p.id,p])),SHOP=DATA.filter(p=>p.room!=='own'),SECRET=DATA.filter(p=>p.room==='own');
+const BY=Object.fromEntries([...DATA,...KNOW].map(p=>[p.id,p])),SHOP=DATA.filter(p=>p.room!=='own'),SECRET=DATA.filter(p=>p.room==='own');
 const WHEN={soon:'Soon',decade:'This decade',someday:'Someday'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -270,7 +282,7 @@ let cloud=null,who=null,note='',syncing=false,more=false,syncT=0;
 function flush(){if(!S.dirty.length)return;const t=Date.now();for(const id of S.dirty)S.mod[id]=t;S.dirty=[];keep();clearTimeout(syncT);syncT=setTimeout(syncNow,900)}
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||'')?v:'',trim=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 function cleanItem(id,v){if(!/^[\w-]{1,60}$/.test(id)||!v||typeof v!=='object')return null;const o={at:+v.at||Date.now(),when2:Object.hasOwn(WHEN,v.when2)?v.when2:'someday',done:isDate(v.done)};
-  if(typeof v.base==='boolean')o.base=v.base;if(Number.isFinite(v.rank))o.rank=v.rank;if(v.note)o.note=trim(v.note,600);if(v.c?.title){o.c={};for(const k of['title','price','art','place','when','blurb','step','why'])if(v.c[k])o.c[k]=trim(v.c[k],600)}
+  if(typeof v.base==='boolean')o.base=v.base;if(Number.isFinite(v.rank))o.rank=v.rank;if(v.note)o.note=trim(v.note,600);if(v.c?.title){o.c={};for(const k of['title','price','art','place','when','blurb','step','why','kind'])if(v.c[k])o.c[k]=trim(v.c[k],600)}
   return Object.hasOwn(BY,id)||o.c?o:null}
 const cleanMe=v=>v&&typeof v==='object'?{name:trim(v.name,18),born:isDate(v.born),skip:!!v.skip&&!v.name}:null;
 // Newest change wins, one piece at a time. A removed piece stays as {m, d:null}, so another device can't bring it back.
@@ -316,7 +328,7 @@ function account(){const el=$('#acct');$('#signin1').hidden=!cloud||!!who;if(!el
 if(window.SOMEDAY_FIREBASE?.apiKey){const t=document.createElement('script');t.src='cloud.js';t.onload=()=>{try{SomedayCloud.start(window.SOMEDAY_FIREBASE,onUser);cloud=SomedayCloud;account();comeBack()}catch(e){console.warn('Accounts unavailable',e)}};document.head.append(t)}
 addEventListener('online',()=>syncNow());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(S.dirty.length||syncT){clearTimeout(syncT);syncT=0;syncNow()}});
 
-const own=id=>{const c=S.items[id]?.c;return c&&{...(c.blurb?{place:c.place,when:c.when,blurb:c.blurb,step:c.step,why:c.why}:{}),id,room:'own',title:c.title,price:c.price,art:ART.keys.includes(c.art)?c.art:'twosuns',custom:1}};
+const own=id=>{const c=S.items[id]?.c;return c&&{...(c.blurb?{place:c.place,when:c.when,blurb:c.blurb,step:c.step,why:c.why}:{}),id,room:c.kind==='know'?'know':'own',title:c.title,price:c.price||'',art:ART.keys.includes(c.art)?c.art:'twosuns',custom:1}};
 const get=id=>BY[id]||own(id);
 const saved=()=>Object.keys(S.items).filter(get).map(id=>({...get(id),...S.items[id],id}));
 
@@ -345,13 +357,14 @@ $('#me').onsubmit=e=>{e.preventDefault();const bad=(m,i)=>{$('#serr').textConten
 /* ---------- pieces ---------- */
 const dotBtn=p=>`<button class="dot" data-dot="${esc(p.id)}" aria-pressed="${!!S.items[p.id]}" aria-label="Red dot: ${esc(p.title)}"><b></b></button>`;
 const shape=(p,cls='s-'+p.room)=>`<button class="shape ${cls}" data-open="${esc(p.id)}" tabindex="-1" aria-hidden="true">${ART.svg(p.art||p.id)}</button>`;
-const stamp=p=>`<span class="stamp">Lived<small>${esc(nice(p.done))}</small></span>`;
-const card=(p,mine)=>`<article class="piece" data-id="${esc(p.id)}"><div class="frame">${shape(p)}${mine&&p.done?stamp(p):''}${dotBtn(p)}</div><button class="cap" data-open="${esc(p.id)}"><h3>${esc(p.title)}</h3>${mine?`<p>${p.done?'Lived '+esc(nice(p.done))+(age(p.done)==null?'':', aged '+age(p.done)):WHEN[p.when2]||'Someday'}</p>`:`<p>${esc(p.place)}</p><p class="tag">${esc(p.price)}</p>`}</button>${mine&&!p.done?`<button class="live make" data-make="${esc(p.id)}">Make this happen</button><button class="live" data-live="${esc(p.id)}">I've lived this</button>`:''}</article>`;
+const isK=p=>p?.room==='know';
+const stamp=(p,k=isK(p))=>`<span class="stamp">${k?'Got it':'Lived'}<small>${esc(nice(p.done))}</small></span>`;
+const card=(p,mine)=>`<article class="piece" data-id="${esc(p.id)}"><div class="frame">${shape(p)}${mine&&p.done?stamp(p):''}${dotBtn(p)}</div><button class="cap" data-open="${esc(p.id)}"><h3>${esc(p.title)}</h3>${mine?`<p>${p.done?(isK(p)?'Understood ':'Lived ')+esc(nice(p.done))+(age(p.done)==null?'':', aged '+age(p.done)):isK(p)?FIELDS[p.field]||'My own question':WHEN[p.when2]||'Someday'}</p>`:`<p>${esc(p.place)}</p><p class="tag">${esc(p.price)}</p>`}</button>${mine&&!p.done?`<button class="live make" data-make="${esc(p.id)}">${isK(p)?'Explain this to me':'Make this happen'}</button><button class="live" data-live="${esc(p.id)}">${isK(p)?'I understand this':"I've lived this"}</button>`:''}</article>`;
 
 const d0=new Date,dayNo=Math.floor((Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate()))/864e5);
 const hero=SHOP[(dayNo*7+2)%SHOP.length];
 const drawWin=()=>{$('#win').style.setProperty('--wall',`var(--${hero.room})`);$('#win').innerHTML=`<button class="shape" data-open="${hero.id}" tabindex="-1" aria-hidden="true">${ART.svg(hero.id)}</button><div class="say"><p>${isBday()?`Happy birthday${S.me.name?`, <bdi>${esc(S.me.name)}</bdi>`:''}. `:''}In the window <span id="tod">${root.classList.contains('night')?'tonight':'today'}</span></p><h2>${hero.title}</h2><p>${hero.place}</p><p class="tag">${hero.price}</p><div class="act"><button class="btn" data-open="${hero.id}">Look closer</button>${dotBtn(hero)}</div><p class="about">Things to do with your life, priced in early alarms and nerve. Put a red dot on the ones you want.</p></div>`};
-$('#strip div').innerHTML=ROOMS.map(([k,n])=>`<a href="#${k}" style="--wall:var(--${k})"><i class="s-${k}"></i>${n}</a>`).join('');
+$('#strip div').innerHTML=[['know','Worth understanding'],...ROOMS].map(([k,n])=>`<a href="#${k}" style="--wall:var(--${k})"><i class="s-${k}"></i>${n}</a>`).join('');
 $('#rooms').innerHTML=ROOMS.map(([k,n,l])=>`<section class="room" id="${k}" style="--wall:var(--${k})"><div class="wrap top"><div><h2>${n}</h2><p>${l}</p></div><div class="nav"><button data-go="-1" aria-label="Previous pieces in ${n}">‹</button><button data-go="1" aria-label="More pieces in ${n}">›</button></div></div><div class="rail"><div class="row">${SHOP.filter(p=>p.room===k).map(p=>card(p)).join('')}</div></div></section>`).join('');
 $('#pick').innerHTML=['twosuns','summit','glow','cabin','longtable','train','lanterns','hammock'].map((k,i)=>`<label><input type="radio" name="oart" id="oart-${k}" value="${k}" ${i?'':'checked'} aria-label="${['Sunrise and sunset','Mountain','Water at night','Cabin','Dinner table','Train window','Lanterns','Beach'][i]}"><span class="shape">${ART.svg(k)}</span></label>`).join('');
 
@@ -363,12 +376,13 @@ let filter='all',sample=null,lastIdea=null,seen=[];
 try{const x=JSON.parse(localStorage.getItem('someday.idea')||'{}');lastIdea=x.last?.title?x.last:null;seen=Array.isArray(x.seen)?x.seen:[]}catch{}
 const keepIdea=()=>{try{localStorage.setItem('someday.idea',JSON.stringify({last:lastIdea,seen}))}catch{}};
 function drawList(){
-  const all=saved(),done=all.filter(p=>p.done),todo=all.filter(p=>!p.done).sort(byWant),firsts=todo.filter(p=>p.base),wants=todo.filter(p=>!p.base);
-  const show=filter==='todo'?wants:filter==='done'?done:[...wants,...done];
-  const first=todo[0]?.step?todo[0]:todo.find(p=>p.step);
-  $('#list').innerHTML=`<div class="wrap"><div class="head"><h2>${S.me?.name?`<bdi>${esc(S.me.name)}</bdi>'s list`:'My list'}</h2>${all.length?`<p>${todo.length} still to live, ${done.length} lived.</p><div class="bar2"><div class="seg">${[['all','Everything'],['todo','To live'],['done','Lived']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}</div>${todo.length>1?'<button class="arr" id="arrange"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V4M2.500 7.500L6 4L9.500 7.500M14 4V16M10.500 12.500L14 16L17.500 12.500"/></svg>Arrange</button>':''}</div><div class="new" id="newrow" ${sample?'':'hidden'}><button class="btn" id="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500Q13.200 10.800 22.500 12Q13.200 13.200 12 22.500Q10.800 13.200 1.500 12Q10.800 10.800 12 1.500Z" fill="var(--red)"/></svg>Surprise me with something new</button>${lastIdea?`<button class="last" id="lastidea">See the last one: ${esc(lastIdea.title)}</button>`:''}</div>`:''}</div>
-  ${!all.length?`<div class="hang" style="display:block"><div class="empty"><svg viewBox="0 0 260 250" aria-hidden="true"><path d="M130 0V40M130 40L50 92M130 40L210 92" stroke="var(--ink)" stroke-width="2" fill="none"/><rect x="38" y="90" width="184" height="150" rx="6" fill="#7a2c4b"/><rect x="38" y="90" width="184" height="14" fill="#a44867"/><rect x="58" y="112" width="144" height="110" fill="#fff"/><path d="M58 112H86L58 160Z" fill="#e7def0"/><circle cx="130" cy="167" r="24" fill="#e5202b"/><circle cx="123" cy="159" r="7" fill="#ff8a83"/></svg><h3>Nothing hung yet</h3><p>Put a red dot on anything in the boutique and it hangs here, waiting for you.</p><button class="btn" data-v="browse">Browse the rooms</button></div></div>`
-  :`${firsts.length&&filter!=='done'?`<div class="sec"><h3>Do these first</h3><p>They take real planning, and they make the rest easier.</p></div><div class="firsts">${firsts.map(bigCard).join('')}</div>${show.length?'<div class="sec"><h3>What I want most</h3><p>In order. Tap Arrange to change it.</p></div>':''}`:''}${show.length||!firsts.length||filter==='done'?'':'<!--'}<div class="hang">${show.map(p=>card(p,1)).join('')||`<p style="padding:40px 0;grid-column:1/-1">${filter==='done'?'Nothing lived yet. When you do one, tap "I\'ve lived this" to stamp it.':'You\'ve lived everything here. Go and find some more.'}</p>`}</div>${show.length||!firsts.length||filter==='done'?'':'-->'}`}
+  const all=saved(),done=all.filter(p=>p.done),open_=all.filter(p=>!p.done),todo=open_.filter(p=>!isK(p)).sort(byWant),learn=open_.filter(isK).sort((a,b)=>(b.at||0)-(a.at||0)),firsts=todo.filter(p=>p.base),wants=todo.filter(p=>!p.base);
+  const first=todo[0]?.step?todo[0]:todo.find(p=>p.step),sec=(h,t)=>`<div class="sec"><h3>${h}</h3>${t?`<p>${t}</p>`:''}</div>`,hang=a=>`<div class="hang">${a.map(p=>card(p,1)).join('')}</div>`,none=t=>`<div class="hang"><p style="padding:40px 0;grid-column:1/-1">${t}</p></div>`;
+  const life=(firsts.length?sec('Do these first','They take real planning, and they make the rest easier.')+`<div class="firsts">${firsts.map(bigCard).join('')}</div>`:'')+(wants.length?(firsts.length||learn.length?sec('What I want most','In order. Tap Arrange to change it.'):'')+hang(wants):''),know=learn.length?sec('What I want to understand','Newest first.')+hang(learn):'',past=done.length?sec('Done','Lived it, or understood it.')+hang(done):'';
+  const body=filter==='todo'?life||none('Nothing to live yet. Put a red dot on something in the rooms.'):filter==='know'?know||none('No questions yet. There\'s a new one in the shop every day.'):filter==='done'?past||none('Nothing here yet. When you finish one, tap the button under it to stamp it.'):life+know+past;
+  $('#list').innerHTML=`<div class="wrap"><div class="head"><h2>${S.me?.name?`<bdi>${esc(S.me.name)}</bdi>'s list`:'My list'}</h2>${all.length?`<p>${[todo.length&&`${todo.length} to live`,learn.length&&`${learn.length} to understand`,done.length&&`${done.length} done`].filter(Boolean).join(', ')}.</p><div class="bar2"><div class="seg">${[['all','All'],['todo','To live'],['know','To understand'],['done','Done']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join('')}</div>${todo.length>1?'<button class="arr" id="arrange"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V4M2.500 7.500L6 4L9.500 7.500M14 4V16M10.500 12.500L14 16L17.500 12.500"/></svg>Arrange</button>':''}</div><div class="new" id="newrow" ${sample?'':'hidden'}><button class="btn" id="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500Q13.200 10.800 22.500 12Q13.200 13.200 12 22.500Q10.800 13.200 1.500 12Q10.800 10.800 12 1.500Z" fill="var(--red)"/></svg>Surprise me with something new</button>${lastIdea?`<button class="last" id="lastidea">See the last one: ${esc(lastIdea.title)}</button>`:''}</div>`:''}</div>
+  ${!all.length?`<div class="hang" style="display:block"><div class="empty"><svg viewBox="0 0 260 250" aria-hidden="true"><path d="M130 0V40M130 40L50 92M130 40L210 92" stroke="var(--ink)" stroke-width="2" fill="none"/><rect x="38" y="90" width="184" height="150" rx="6" fill="#7a2c4b"/><rect x="38" y="90" width="184" height="14" fill="#a44867"/><rect x="58" y="112" width="144" height="110" fill="#fff"/><path d="M58 112H86L58 160Z" fill="#e7def0"/><circle cx="130" cy="167" r="24" fill="#e5202b"/><circle cx="123" cy="159" r="7" fill="#ff8a83"/></svg><h3>Nothing hung yet</h3><p>Put a red dot on anything you want to do or understand and it hangs here, waiting for you.</p><button class="btn" data-v="browse">Browse the rooms</button></div></div>`
+  :body}
   ${todo.length?`<section class="slip"><h3>Someday</h3><p>${esc(nice(today()))}</p><button class="who" id="who">${S.me?.name?`Issued to <bdi>${esc(S.me.name)}</bdi>${age()==null?'':`, aged ${age()}`}`:'Put your name on this'}</button><dl>${todo.map(p=>`<div><dt>${esc(p.title)}</dt><dd>${esc(p.price||'To be decided')}</dd></div>`).join('')}</dl>${first?`<p class="go"><b>Start here.</b> ${esc(first.step)}</p>`:''}<button class="btn" id="copy">Copy my receipt</button></section>`:''}<div class="safe"><div id="acct"></div><p><button id="backup">Save a backup file</button> <button id="restore">Load a backup file</button></p></div></div>`}
 const drawAll=drawList;drawList=function(){drawAll();account()};
 const count=()=>{$('#count').textContent=saved().length};
@@ -399,7 +413,7 @@ async function snap(el,room){
   const c=document.createElement('canvas');c.width=Math.ceil(box.width*k);c.height=Math.ceil(box.height*k);const x=c.getContext('2d',{willReadFrequently:true});x.scale(k,k);x.translate(-box.x,-box.y);
   const g=art.querySelector('svg').cloneNode(true);g.setAttribute('width',Math.ceil(a.width*k));g.setAttribute('height',Math.ceil(a.height*k));
   const im=new Image;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g));await im.decode();
-  x.save();x.beginPath();if(el===art)x.rect(a.x,a.y,a.width,a.height);else if(room==='close'){x.moveTo(a.x,a.y+a.height*.17);x.lineTo(a.x+a.width/2,a.y);x.lineTo(a.right,a.y+a.height*.17);x.lineTo(a.right,a.bottom);x.lineTo(a.x,a.bottom)}else x.roundRect(a.x,a.y,a.width,a.height,OUT[room](a.width,a.height));x.clip();x.drawImage(im,a.x,a.y,a.width,a.height);x.restore();
+  x.save();x.beginPath();if(el===art)x.rect(a.x,a.y,a.width,a.height);else if(room==='know'){[[.5,0],[1,.22],[1,.78],[.5,1],[0,.78],[0,.22]].forEach(([u,w])=>x.lineTo(a.x+a.width*u,a.y+a.height*w))}else if(room==='close'){x.moveTo(a.x,a.y+a.height*.17);x.lineTo(a.x+a.width/2,a.y);x.lineTo(a.right,a.y+a.height*.17);x.lineTo(a.right,a.bottom);x.lineTo(a.x,a.bottom)}else x.roundRect(a.x,a.y,a.width,a.height,OUT[room](a.width,a.height));x.clip();x.drawImage(im,a.x,a.y,a.width,a.height);x.restore();
   if(el!==art){
     const d=el.querySelector('.dot').getBoundingClientRect(),disc=(r,f)=>{x.fillStyle=f;x.beginPath();x.arc(d.x+d.width/2,d.y+d.height/2,r,0,7);x.fill()};disc(d.width/2,'#fff');disc(d.width*.375,'#e5202b');
     for(const b of el.querySelectorAll('.live')){const q=b.getBoundingClientRect(),st=getComputedStyle(b);x.beginPath();x.roundRect(q.x+1,q.y+1,q.width-2,q.height-2,21);if(b.matches('.make')){x.fillStyle=st.backgroundColor;x.fill()}else{x.strokeStyle=st.color;x.lineWidth=1.5;x.stroke()}}
@@ -431,8 +445,8 @@ function rehang(id){ // redraw the list and let the other pieces slide into the 
     if(a&&(Math.abs(a.x-b.x)>1||Math.abs(a.y-b.y)>1))e.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.3,1.25,.5,1)'})}}
 async function live(id,btn,ev){const it=S.items[id];if(!it||it.done)return;it.done=today();touch(id);
   const inD=D.open,el=inD?D.querySelector('.shape'):btn.closest('.piece'),b=btn.getBoundingClientRect(),n=age();
-  const say=()=>toast(n==null?'Lived. Well done.':`Lived, aged ${n}. Well done.`,'Undo',()=>{if(S.items[id]){S.items[id].done='';touch(id);refresh();if(D.open&&cur===id)D.querySelector('.stamp')?.remove()}});
-  const settle=()=>{if(!inD){rehang(id);return}refresh();if(!D.open||cur!==id)return;el.classList.remove('gone');if(it.done){el.insertAdjacentHTML('beforeend',stamp(it));el.querySelector('.stamp').classList.add('new');if(!calm())el.querySelector('svg').animate([{opacity:0},{opacity:1}],{duration:600})}};
+  const say=()=>toast(isK(get(id))?'Understood. Now explain it to someone.':n==null?'Lived. Well done.':`Lived, aged ${n}. Well done.`,'Undo',()=>{if(S.items[id]){S.items[id].done='';touch(id);refresh();if(D.open&&cur===id)D.querySelector('.stamp')?.remove()}});
+  const settle=()=>{if(!inD){rehang(id);return}refresh();if(!D.open||cur!==id)return;el.classList.remove('gone');if(it.done){el.insertAdjacentHTML('beforeend',stamp(it,isK(get(id))));el.querySelector('.stamp').classList.add('new');if(!calm())el.querySelector('svg').animate([{opacity:0},{opacity:1}],{duration:600})}};
   if(calm()){settle();say();return}
   for(const x of el.querySelectorAll('button'))x.disabled=true;btn.disabled=true;
   try{if(inD&&D.scrollTop>40){D.scrollTo({top:0,behavior:'smooth'});await new Promise(r=>setTimeout(r,380))}
@@ -446,11 +460,12 @@ async function live(id,btn,ev){const it=S.items[id];if(!it||it.done)return;it.do
 /* ---------- piece sheet ---------- */
 let cur=null,from=null;const D=$('#piece');
 const acts=()=>{const it=S.items[cur],a=D.querySelector('.acts');if(!get(cur)){D.close();return}
+  if(isK(get(cur))){a.innerHTML=it?`<button class="btn" data-make="${esc(cur)}">Explain this to me</button>${it.done?`<p><b>Understood ${esc(nice(it.done))}.</b></p>`:`<button class="btn line" data-live="${esc(cur)}">I understand this</button>`}<button class="btn line" data-off="${esc(cur)}">Take off my list</button>`:`<button class="btn" data-add="${esc(cur)}"><span class="d"></span>I want to understand this</button><button class="btn line" data-make="${esc(cur)}">Explain it now</button>`;return}
   a.innerHTML=it?`${it.done?`<p><b>Lived ${esc(nice(it.done))}.</b></p>`:`<div class="seg" role="group" aria-label="When">${Object.entries(WHEN).map(([k,t])=>`<button data-when="${k}" aria-pressed="${it.when2===k}">${t}</button>`).join('')}</div><button class="btn" data-live="${esc(cur)}">I've lived this</button>`}<button class="btn line" data-off="${esc(cur)}">Take off my list</button>`:`<button class="btn" data-add="${esc(cur)}"><span class="d"></span>Put it on my list</button>`};
 function vt(fn){if(!document.startViewTransition||calm()){fn();return}root.classList.add('vt');const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.finished.finally(()=>root.classList.remove('vt'))}
 function open(id,src){
   const p=get(id);if(!p)return;cur=id;from=src||null;D.style.setProperty('--wall',`var(--${p.room})`);
-  const html=`<button class="x" aria-label="Close"></button><div class="g"><div class="shape">${ART.svg(p.art||p.id)}${S.items[id]?.done?stamp(S.items[id]):''}</div><div class="say"><h2>${esc(p.title)}</h2>${p.price?`<p class="tag">${esc(p.price)}</p>`:''}${p.custom&&!p.blurb?'<p class="blurb">Commissioned by you. The only one of its kind.</p><div style="height:22px"></div>':`<p class="blurb">${esc(p.blurb)}</p><dl><div><dt>Where</dt><dd>${esc(p.place)}</dd></div><div><dt>When</dt><dd>${esc(p.when)}</dd></div><div class="step"><dt>First small step</dt><dd>${esc(p.step)}</dd></div>${p.why?`<div class="step"><dt>Why Claude picked it</dt><dd>${esc(p.why)}</dd></div>`:''}</dl>`}<div class="acts"></div></div></div>`;
+  const html=`<button class="x" aria-label="Close"></button><div class="g"><div class="shape">${ART.svg(p.art||p.id)}${S.items[id]?.done?stamp(S.items[id],isK(p)):''}</div><div class="say"><h2>${esc(p.title)}</h2>${p.price?`<p class="tag">${esc(p.price)}</p>`:''}${isK(p)?`<p class="blurb">${esc(p.blurb||'Your own question.')}</p><p class="tag" style="margin-bottom:22px">${FIELDS[p.field]||'My own question'}</p>`:p.custom&&!p.blurb?'<p class="blurb">Commissioned by you. The only one of its kind.</p><div style="height:22px"></div>':`<p class="blurb">${esc(p.blurb)}</p><dl><div><dt>Where</dt><dd>${esc(p.place)}</dd></div><div><dt>When</dt><dd>${esc(p.when)}</dd></div><div class="step"><dt>First small step</dt><dd>${esc(p.step)}</dd></div>${p.why?`<div class="step"><dt>Why Claude picked it</dt><dd>${esc(p.why)}</dd></div>`:''}</dl>`}<div class="acts"></div></div></div>`;
   if($('#desk').open){$('#desk').close();src=null}
   if(src)src.style.viewTransitionName='piece';
   const go=()=>{if(src)src.style.viewTransitionName='';D.innerHTML=html;D.querySelector('.shape').style.viewTransitionName=src?'piece':'';acts();D.showModal();D.scrollTop=0;D.querySelector('.x').focus({preventScroll:true})};
@@ -465,7 +480,7 @@ for(const d of[D,$('#desk'),$('#plan'),$('#idea')]){d.addEventListener('click',e
 
 /* ---------- arrange: drag a row, use the arrow keys on its handle, or send it to the top ---------- */
 const Z=$('#sort');
-function arrange(){const t=saved().filter(p=>!p.done).sort(byWant),row=p=>`<li data-id="${esc(p.id)}"><span class="shape">${ART.svg(p.art||p.id)}</span><b>${esc(p.title)}</b><button class="up" aria-label="Move ${esc(p.title)} to the top">Top</button><button class="grip" aria-label="Move ${esc(p.title)}. Use the up and down arrow keys"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M3 7H19M3 12H19M3 17H19"/></svg></button></li>`;
+function arrange(){const t=saved().filter(p=>!p.done).filter(p=>!isK(p)).sort(byWant),row=p=>`<li data-id="${esc(p.id)}"><span class="shape">${ART.svg(p.art||p.id)}</span><b>${esc(p.title)}</b><button class="up" aria-label="Move ${esc(p.title)} to the top">Top</button><button class="grip" aria-label="Move ${esc(p.title)}. Use the up and down arrow keys"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M3 7H19M3 12H19M3 17H19"/></svg></button></li>`;
   Z.innerHTML=`${xb}<div class="top"><h2 id="sorth">Arrange my list</h2><p>Drag by the handle. Your most wanted goes highest.</p></div><ul><li class="h">Do these first<small>Drag a wish up here if it opens the door to others.</small></li>${t.filter(p=>p.base).map(row).join('')}<li class="h" id="mid">What I want most</li>${t.filter(p=>!p.base).map(row).join('')}</ul><div class="foot"><button class="btn" data-shut="1">Done</button></div>`;Z.showModal()}
 const slide=(ul,skip,fn)=>{const m=new Map([...ul.children].map(e=>[e,e.offsetTop]));fn();if(calm())return;for(const[e,y]of m){const d=y-e.offsetTop;if(d&&e!==skip)e.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.9,.3,1)'})}};
 function settleRow(li){const it=S.items[li.dataset.id];if(!it)return;const mid=$('#mid'),base=!!(li.compareDocumentPosition(mid)&4),near=e=>e?.dataset.id&&S.items[e.dataset.id]?rankOf(S.items[e.dataset.id]):null,a=near(li.previousElementSibling),b=near(li.nextElementSibling);
@@ -489,18 +504,25 @@ const promptFor=id=>{const p=get(id),it=S.items[id]||{},note=(it.note||'').trim(
   if(p.blurb)out.push(`Description: ${p.blurb}`);
   if(note)out.push(`${p.blurb?'In my own words':'Description'}: ${note}`);
   if(p.place)out.push(`Where: ${p.place}`,`When it's possible: ${p.when}`);
-  const rest=saved().filter(q=>!q.done&&q.id!==id).sort(byWant);
+  const rest=saved().filter(q=>!q.done&&!isK(q)&&q.id!==id).sort(byWant);
   if(it.base&&rest.length)out.push(`Why it comes first: it is groundwork for the rest of my list. The wishes it should make easier include: ${rest.filter(q=>!q.base).slice(0,6).map(q=>q.title).join('; ')||rest[0].title}.`);
   out.push(`When I'd like to do it: ${TIME[it.when2]||TIME.someday}`,'',
   'Please help me research this and turn it into a plan I can follow. First ask me the few questions that would change your advice, such as where I live, my budget, my dates and my experience. Then research current information and cover:','',
   '1. What it really involves, and the best options for me','2. Realistic costs, and where I can save','3. The best time to do it, and how far ahead to book or start','4. Anything I need first: documents, training, fitness, equipment or safety','5. A step-by-step timeline, starting with one thing I can do this week','',
   'Link your sources, and tell me what I should double-check before I spend money.');
   return out.join('\n')};
+let tell={lang:'English',level:'zero'};try{tell={...tell,...JSON.parse(localStorage.getItem('someday.explain')||'{}')}}catch{}
+const LANGS=[['English','English'],['German','Deutsch'],['Arabic','العربية']];
+const askAI=id=>{const p=get(id),n=(S.items[id]?.note||'').trim();return[`I want to understand this: ${p.title}`,...(p.blurb?['',`What caught my attention: ${p.blurb}`]:[]),...(n?['',`In my own words: ${n}`]:[]),'',
+  `Explain it in ${LANGS.some(l=>l[0]===tell.lang)?tell.lang:'English'}. ${tell.level==='basics'?'I know the basics, so skip the introduction and go into how it really works.':"I'm starting from zero, so explain every technical word the first time you use it."}`,'','Please:',
+  '1. Answer the question in two or three plain sentences first.','2. Then show me how it works step by step, with a simple diagram if you can draw one.','3. Give me one everyday comparison, and tell me where the comparison stops being true.','4. Tell me the most common wrong idea about it.','5. Suggest something safe I can look at or try to see it for myself.','6. Finish by asking me three questions, one at a time. Wait for each answer, then correct my thinking.','',
+  `If experts don't know or don't agree on something, say so. Look up anything you aren't sure of and link your sources.${p.field==='body'?" I'm asking to learn how the body works, not for advice about my own health.":''}`].join('\n')};
 let noteT=0;
 function plan(id){const p=get(id),d=$('#plan');if(!p)return;d.style.setProperty('--wall',`var(--${p.room})`);
-  d.innerHTML=`<button class="x" aria-label="Close"></button><div class="in"><div><h2 id="planh">${esc(p.title)}</h2><p>Copy this into a new Claude chat to start planning.</p></div><label for="note">In your own words (optional)<textarea id="note" maxlength="600" placeholder="Who it's with, why it matters, what would make it perfect"></textarea></label><pre id="ptxt" tabindex="0" aria-label="Your prompt"></pre><div class="foot"><button class="btn" id="copyp">Copy prompt</button></div></div>`;
-  const n=$('#note'),t=$('#ptxt');n.value=S.items[id]?.note||'';t.textContent=promptFor(id);
-  n.oninput=()=>{if(!S.items[id])return;S.items[id].note=n.value;t.textContent=promptFor(id);if(!S.dirty.includes(id))S.dirty.push(id);keep();clearTimeout(noteT);noteT=setTimeout(flush,700)};
+  d.innerHTML=`<button class="x" aria-label="Close"></button><div class="in"><div><h2 id="planh">${esc(p.title)}</h2><p>${isK(p)?'Copy this into any AI chat to have it explained.':'Copy this into a new Claude chat to start planning.'}</p></div>${isK(p)?`<div><div class="chips" style="justify-content:flex-start;margin:0 0 10px" role="group" aria-label="Language">${LANGS.map(([k,t])=>`<button data-tell="lang:${k}" aria-pressed="${tell.lang===k}">${t}</button>`).join('')}</div><div class="chips" style="justify-content:flex-start;margin:0" role="group" aria-label="Level">${[['zero','Start from zero'],['basics','I know the basics']].map(([k,t])=>`<button data-tell="level:${k}" aria-pressed="${tell.level===k}">${t}</button>`).join('')}</div></div>`:''}<label${S.items[id]?'':' hidden'} for="note">In your own words (optional)<textarea id="note" maxlength="600" placeholder="${isK(p)?'What I already know, or the part that puzzles me':"Who it's with, why it matters, what would make it perfect"}"></textarea></label><pre id="ptxt" tabindex="0" aria-label="Your prompt"></pre><div class="foot"><button class="btn" id="copyp">Copy prompt</button></div></div>`;
+  const n=$('#note'),t=$('#ptxt');const txt=isK(p)?askAI:promptFor;n.value=S.items[id]?.note||'';t.textContent=txt(id);
+  for(const b of d.querySelectorAll('[data-tell]'))b.onclick=()=>{const[k,v]=b.dataset.tell.split(':');tell[k]=v;try{localStorage.setItem('someday.explain',JSON.stringify(tell))}catch{}for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);t.textContent=txt(id)};
+  n.oninput=()=>{if(!S.items[id])return;S.items[id].note=n.value;t.textContent=txt(id);if(!S.dirty.includes(id))S.dirty.push(id);keep();clearTimeout(noteT);noteT=setTimeout(flush,700)};
   $('#copyp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(t.textContent);b.textContent='Copied. Paste it into a new chat';navigator.vibrate?.(12)}catch{const g=getSelection();g.removeAllRanges();const q=document.createRange();q.selectNodeContents(t);g.addRange(q);t.focus();b.textContent='Selected. Now copy it by hand'}setTimeout(()=>{if(b.isConnected)b.textContent='Copy prompt'},2600)};
   d.showModal();d.scrollTop=0;d.querySelector('.x').focus({preventScroll:true})}
 
@@ -513,7 +535,7 @@ const pats=a=>a.map(x=>`<li><span class="ev">${x.ids.map(i=>`<span class="shape"
 const ideaPrompt=()=>`You are the buyer for Someday, a boutique of life experiences. A customer has saved the pieces below to their bucket list. Suggest ONE experience they probably haven't considered.
 
 Their saved pieces, as JSON, most wanted first:
-${JSON.stringify(saved().sort(byWant).slice(0,60).map(p=>({id:p.id,title:p.title,...(p.place?{place:p.place}:{}),...(p.blurb?{about:p.blurb}:{}),...(p.price?{costs_them:p.price}:{}),...(p.note?{their_own_words:p.note}:{}),...(p.base&&!p.done?{priority:'groundwork, to do first'}:{}),timing:p.done?'already lived':WHEN[p.when2]||'Someday'})))}
+${JSON.stringify(saved().sort(byWant).slice(0,60).map(p=>({id:p.id,title:p.title,...(isK(p)?{kind:'something to understand'}:{}),...(p.place?{place:p.place}:{}),...(p.blurb?{about:p.blurb}:{}),...(p.price?{costs_them:p.price}:{}),...(p.note?{their_own_words:p.note}:{}),...(p.base&&!p.done?{priority:'groundwork, to do first'}:{}),timing:p.done?'already lived':WHEN[p.when2]||'Someday'})))}
 
 How to choose:
 - Look underneath the topics. What do the choices share: solitude or company, awe or craft, effort or stillness, senses, time of day, how much control they give up? Their own words count most.
@@ -590,6 +612,18 @@ function parcelText(){const n=left().length;$('#ptext').textContent=n?`${['','On
 let again=0;$('#parcel').onclick=()=>{const b=$('#parcel');if(b.classList.contains('go'))return;const l=left(),p=l.length?l[Math.random()*l.length|0]:SECRET[again++%SECRET.length];b.classList.add('go');navigator.vibrate?.([10,40,10]);
   setTimeout(()=>{if(l.length){S.opened.push(p.id);touch('meta-parcels')}open(p.id);const r=D.getBoundingClientRect();confetti(r.x+r.width/2,r.y+180);setTimeout(()=>{b.classList.remove('go');parcelText()},500)},calm()?0:950)};
 
+/* ---------- worth understanding: one question a day, or another whenever you ask ---------- */
+const daily=KNOW[(dayNo*17+5)%KNOW.length];let kNow=daily,kField='';
+function drawK(move){const p=kNow,el=$('#kq'),fresh=p===daily;el.innerHTML=`<div class="frame">${shape(p)}${dotBtn(p)}</div><div class="ask"><p>${fresh?"Today's question":FIELDS[p.field]}</p><h3>${p.title}</h3><p>${p.blurb}</p><div class="act"><button class="btn" data-make="${p.id}">Explain it to me</button><button class="btn line" id="another">Ask me another</button></div></div>`;
+  $('#fields').innerHTML=[['','Anything'],...Object.entries(FIELDS)].map(([k,t])=>`<button data-field="${k}" aria-pressed="${kField===k}">${t}</button>`).join('');
+  if(move&&!calm()){el.querySelector('.frame').animate([{transform:'rotate(-60deg) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.3,1.4,.5,1)'});el.querySelector('.ask').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}}
+let asked_=[];try{const v=JSON.parse(localStorage.getItem('someday.asked')||'[]');if(Array.isArray(v))asked_=v}catch{}
+function another(){const inF=KNOW.filter(p=>(!kField||p.field===kField)&&p!==kNow),un=inF.filter(p=>!S.items[p.id]);let pool=un.filter(p=>!asked_.includes(p.id));if(!pool.length){asked_=asked_.filter(i=>!inF.some(p=>p.id===i));pool=un.length?un:inF}
+  kNow=pool[Math.random()*pool.length|0];asked_.push(kNow.id);try{localStorage.setItem('someday.asked',JSON.stringify(asked_))}catch{}drawK(true)}
+const guess=t=>{for(const[re,a]of[[/rocket|space ?ship|launch/i,'rocket'],[/air.?con|cool|heat|fridge/i,'q_ac'],[/brain|memor|sleep|dream|think|mind/i,'q_brain'],[/stomach|digest|food|eat|gut/i,'q_stomach'],[/heart|blood|pulse/i,'q_heart'],[/virus|bacteria|kidney|liver|disease|ill|infect|cancer|immun|vaccin|body/i,'q_germs'],[/fire|flame|burn|explo/i,'q_flame'],[/black hole/i,'q_hole'],[/star|planet|sun|moon|space|univers|time/i,'q_planet'],[/plant|tree|flower|soil|root/i,'q_tree'],[/bird|fly|plane|wing|animal/i,'q_bird'],[/internet|network|web|wifi|sea|ocean|fish/i,'q_cable'],[/computer|chip|code|program|software|phone|\bai\b|data|app\b/i,'q_chip'],[/chemi|acid|molecul|medicine|drug|soap|plastic/i,'q_flask']])if(re.test(t))return a;return'q_gears'};
+$('#kform').onsubmit=e=>{e.preventDefault();const t=$('#kown').value.trim(),er=$('#kerr');er.hidden=!!t;if(!t){er.textContent='Write your question first.';$('#kown').focus();return}
+  const id='own-'+Date.now().toString(36);S.items[id]={at:Date.now(),when2:'someday',done:'',c:{title:t,art:guess(t),kind:'know'}};touch(id);e.target.reset();$('#kown').dispatchEvent(new Event('input',{bubbles:true}));count();filter='all';show('list');const n=$(`#list [data-id="${id}"]`);n?.scrollIntoView({block:'center'});n?.querySelector('.frame').classList.add('hit');toast('On your list')};
+
 /* ---------- commission ---------- */
 $('#own').onsubmit=e=>{e.preventDefault();const t=$('#otitle').value.trim(),er=$('#oerr');er.hidden=!!t;if(!t){er.textContent='Say what you want to do first, even in three words.';$('#otitle').focus();return}
   const id='own-'+Date.now().toString(36);S.items[id]={at:Date.now(),when2:'someday',done:'',c:{title:t,price:$('#oprice').value.trim(),art:$('#pick :checked').value}};touch(id);e.target.reset();for(const i of['otitle','oprice'])$('#'+i).dispatchEvent(new Event('input',{bubbles:true}));count();filter='all';show('list');const n=$(`#list [data-id="${id}"]`);n?.scrollIntoView({block:'center'});n?.querySelector('.frame').classList.add('hit');toast('Framed and hung')};
@@ -604,7 +638,7 @@ $('#ring').onclick=()=>{const b=$('#bigbell');b.classList.remove('ringing');b.ge
 /* ---------- one click handler for everything drawn from data ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(d.dot)toggle(d.dot,b);
-  else if(d.open)open(d.open,(b.closest('.piece')||b.closest('.win')||b.closest('#pickd'))?.querySelector('.shape'));
+  else if(d.open)open(d.open,(b.closest('.piece')||b.closest('.win')||b.closest('#kq')||b.closest('#pickd'))?.querySelector('.shape'));
   else if(d.v){show(d.v);if(d.v==='browse'&&b.closest('.empty'))$('#away').scrollIntoView()}
   else if(d.go){const r=b.closest('.room').querySelector('.row');r.scrollBy({left:d.go*r.clientWidth*.7,behavior:calm()?'auto':'smooth'})}
   else if(d.f){filter=d.f;drawList();$(`[data-f="${d.f}"]`).focus()}
@@ -614,23 +648,25 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a')
   else if(b.id==='leave')signOut();
   else if(b.id==='sync'){note='Syncing…';account();syncNow()}
   else if(b.id==='restore')$('#bfile').click();
+  else if(b.id==='another')another();
+  else if(d.field!=null){kField=d.field;another();$(`[data-field="${kField}"]`)?.focus({preventScroll:true})}
   else if(b.id==='sign'||b.id==='who')setup();
   else if(d.make)plan(d.make);
   else if(b.id==='fresh'||d.fresh)fresh();
   else if(b.id==='lastidea')showIdea();
   else if(d.shut)b.closest('dialog').close();
   else if(d.live)live(d.live,b,e);
-  else if(d.add){toggle(d.add);const r=b.getBoundingClientRect();confettiDot(r);toast('On your list. When shall we say?')}
+  else if(d.add){toggle(d.add);const r=b.getBoundingClientRect();confettiDot(r);toast(isK(get(d.add))?'On your list':'On your list. When shall we say?')}
   else if(d.off){const id=d.off;const c=get(id)?.custom;if(c)D.close();toggle(id)}
   else if(d.when){S.items[cur].when2=d.when;touch(cur);refresh();D.querySelector(`[data-when="${d.when}"]`)?.focus()}
   else if(d.a){const q=b.parentNode;ask[q.dataset.q]=d.a;[...q.children].forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(b.closest('#strip')){e.preventDefault();$(b.getAttribute('href')).scrollIntoView({behavior:calm()?'auto':'smooth'})}
-  else if(b.id==='copy'){const t=saved().filter(p=>!p.done).sort(byWant).map(p=>`${p.title}: ${p.price||'to be decided'}`).join('\n');try{await navigator.clipboard.writeText(`Someday, ${nice(today())}\n\n${t}`);b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}setTimeout(()=>b.isConnected&&(b.textContent='Copy my receipt'),1800)}
+  else if(b.id==='copy'){const t=saved().filter(p=>!p.done&&!isK(p)).sort(byWant).map(p=>`${p.title}: ${p.price||'to be decided'}`).join('\n');try{await navigator.clipboard.writeText(`Someday, ${nice(today())}\n\n${t}`);b.textContent='Copied'}catch{b.textContent='Copying is blocked here'}setTimeout(()=>b.isConnected&&(b.textContent='Copy my receipt'),1800)}
 });
 function confettiDot(r){if(calm())return;const e=document.createElement('div');e.className='conf';e.style.cssText=`width:60px;height:60px;left:${r.x+r.width/2-30}px;top:${r.y+r.height/2-30}px;background:var(--red)`;host().append(e);e.animate([{transform:'scale(3)',opacity:0},{transform:'scale(.9)',opacity:1,offset:.4},{transform:'scale(1)',opacity:1,offset:.6},{transform:'scale(.2)',opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>e.remove()}
 document.addEventListener('keydown',e=>{const r=e.target.closest?.('.row');if(r&&/Arrow(Left|Right)/.test(e.key)){e.preventDefault();r.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*310,behavior:'smooth'})}});
 
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline copy unavailable',e)));
+drawK();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline copy unavailable',e)));
 navigator.storage?.persist?.().catch(()=>{});
 lights();paintMe();refresh();if(!window.claude?.use)setTimeout(welcome,500);else setTimeout(welcome,7000);spy();if(location.hash==='#my-list')show('list',false);
 }
